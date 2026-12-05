@@ -56,7 +56,9 @@ const patiently = async (fn) => {
       await sleep(60_000);
       return out;
     } catch (err) {
-      if (attempt >= 6 || !/ERROR/.test(String(err?.message))) throw err;
+      const msg = String(err?.message);
+      // Only an unreadable source is worth waiting for; any other refusal is the contract's answer.
+      if (attempt >= 6 || !/ERROR/.test(msg) || (/ERROR: /.test(msg) && !/could not be read|try again/i.test(msg))) throw err;
       console.log("  a source could not be read (GitHub's keyless rate limit); waiting 15 minutes");
       await sleep(900_000);
     }
@@ -121,8 +123,10 @@ const claimSteps = ["claim: Immich #32040 (PR #32159; App Store v3.4.2 + F-Droid
 const shipped = claimSteps.map((n) => run.steps.find((s) => s.name === n)?.note).find((n) => n?.state === "held")?.id;
 if (shipped) {
   await step("dispute: the reviewer stakes 10% against a shipped claim", async () => {
+    // The stake is a tenth of the claim's amount, taken from the reviewer's credit.
+    const stake = BigInt(field(await read(C.funder, "get_claim", [shipped]), "amount")) / 10n;
     const owed = BigInt(await read(C.funder, "owed_to", [acct.reviewer.address]));
-    if (owed < GEN / 20n) await write(C.reviewer, "reviewer", "deposit", [], GEN / 20n);
+    if (owed < stake) await write(C.reviewer, "reviewer", "deposit", [], stake - owed);
     await patiently(() => write(C.reviewer, "reviewer", "dispute", [shipped]));
     const c = await read(C.funder, "get_claim", [shipped]);
     return { claim: shipped, result: JSON.parse(field(c, "dispute_json")).verdict, bonus: field(c, "bonus").toString() };

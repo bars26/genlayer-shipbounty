@@ -124,8 +124,10 @@ await step("reconcile after claims", () => reconcile("shipped claims reserved"))
 const shipped = ["claim: Immich #32040", "claim: Immich #31690", "claim: Organic Maps #12661"].map(note).find((n) => n?.state === "held")?.id;
 if (shipped) {
   await step("dispute: the reviewer stakes 10% against a shipped claim", async () => {
+    // The stake is a tenth of the claim's amount, taken from the reviewer's credit.
+    const stake = BigInt(field(await read(CONTRACT, "get_claim", [shipped]), "amount")) / 10n;
     const owed = BigInt(await read(CONTRACT, "owed_to", [wallets.reviewer.address]));
-    if (owed < GEN / 20n) await send("reviewer", "deposit", [], { value: GEN / 20n });
+    if (owed < stake) await send("reviewer", "deposit", [], { value: stake - owed });
     await send("reviewer", "dispute", [shipped]);
     const c = await read(CONTRACT, "get_claim", [shipped]);
     return { claim: shipped, result: JSON.parse(field(c, "dispute_json")).verdict, bonus: String(field(c, "bonus")) };

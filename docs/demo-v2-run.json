@@ -171,6 +171,405 @@
         "ok": true
       },
       "txs": []
+    },
+    {
+      "name": "claim: Immich #31690 (PR #32213; F-Droid 3.4.2)",
+      "at": "2026-12-05T00:37:36.547Z",
+      "note": {
+        "id": "claim_0",
+        "verdict": "INELIGIBLE",
+        "code": "partial",
+        "state": "refused",
+        "version": "",
+        "android_version": "3.4.2",
+        "held_until": "",
+        "why": "INELIGIBLE: The change only partly does what the issue asked. PR #32213 by santoshakil (fix(mobile): stop long images squishing on android), merged 2026-10-08 17:10:41 UTC. F-Droid: 3.4.2 (3040299) built from b6b4b80df113. Model: PARTIAL, It extends the iOS-style long-side cap to Android so very long images no longer squish on most devices, but the issue asks for an actual solution rather than a size-limiting workaround, and the PR adm"
+      },
+      "txs": [
+        {
+          "who": "scout",
+          "call": "claim(\"bounty_0\")",
+          "value": "0",
+          "hash": "0x660de9ecfc932eab59b11378dac5e9bbb2ffa047de6e8bcc4ed49229c0b10263",
+          "status": "UNDETERMINED",
+          "exec": "ERROR"
+        },
+        {
+          "who": "scout",
+          "call": "claim(\"bounty_0\")",
+          "value": "0",
+          "hash": "0x3f9da8205b92f4e6a4e6a1a65f54919a2cae5603a7623d4ecb702fa6724be4dd",
+          "status": "ACCEPTED",
+          "exec": "SUCCESS",
+          "returned": "claim_0"
+        }
+      ]
+    },
+    {
+      "name": "claim: Immich #32040 (PR #32159; App Store v3.4.2 + F-Droid 3.4.2)",
+      "at": "2026-12-05T01:24:49.110Z",
+      "note": {
+        "id": "claim_1",
+        "verdict": "SHIPPED",
+        "code": "shipped",
+        "state": "held",
+        "version": "3.4.2",
+        "android_version": "3.4.2",
+        "held_until": "2026-12-06T01:23:35",
+        "why": "SHIPPED: Closed by a change that delivers it, in every store named. PR #32159 by devyourown (fix(mobile): format year filter chip without thousands separator), merged 2026-10-08 10:33:38 UTC. In release v3.4.2. App Store: v3.4.2 since 2026-11-19. F-Droid: 3.4.2 (3040299) built from b6b4b80df113. Model: FULL, The change overrides the year message parameter to remain a string, preventing MessageFormat from adding a thousands separator and producing the correctly localized year-only filter chip."
+      },
+      "txs": [
+        {
+          "who": "scout",
+          "call": "claim(\"bounty_1\")",
+          "value": "0",
+          "hash": "0xae4d25a55629affd3e72e84a15e483ac8fa8a85fdfdff9759f7100ccc7d56119",
+          "status": "ACCEPTED",
+          "exec": "ERROR"
+        },
+        {
+          "who": "scout",
+          "call": "claim(\"bounty_1\")",
+          "value": "0",
+          "hash": "0xae2b7f8f71999db0c4e363a7d3e55e70c6060c4161ebc15cb721e79c6ff1c67c",
+          "status": "ACCEPTED",
+          "exec": "ERROR"
+        },
+        {
+          "who": "scout",
+          "call": "claim(\"bounty_1\")",
+          "value": "0",
+          "hash": "0x336f219702b98adf3002ea8dc46aa2b1fb97bc140b014219a3fd1891923c46d6",
+          "status": "ACCEPTED",
+          "exec": "ERROR"
+        },
+        {
+          "who": "scout",
+          "call": "claim(\"bounty_1\")",
+          "value": "0",
+          "hash": "0xf7e32a6b06176b273b84f838f8b1a19568c0af0ba0e9a509a90e2eab2ac54b04",
+          "status": "ACCEPTED",
+          "exec": "SUCCESS",
+          "returned": "claim_1"
+        }
+      ]
+    },
+    {
+      "name": "claim: Organic Maps #12661 (PR #14481, merged 2026-12-01)",
+      "at": "2026-12-05T01:26:04.297Z",
+      "note": {
+        "id": "claim_2",
+        "verdict": "UNCLEAR",
+        "code": "fdroid_not_published",
+        "state": "refused",
+        "version": "",
+        "android_version": "2026.11.11-39-FDroid",
+        "held_until": "",
+        "why": "UNCLEAR: F-Droid built the change but does not offer it yet. PR #14481 by strider-dunadan ([android] Fix place page hidden over the map in fullscreen mode), merged 2026-12-01 22:25:07 UTC. F-Droid: 2026.11.11-39-FDroid (26111139) built from 5c0c5ec0a706."
+      },
+      "txs": [
+        {
+          "who": "scout",
+          "call": "claim(\"bounty_2\")",
+          "value": "0",
+          "hash": "0x4d068df7bc6b42ad2cfe12412c400b63e28c6f0d9835d18410ded054d1388388",
+          "status": "ACCEPTED",
+          "exec": "SUCCESS",
+          "returned": "claim_2"
+        }
+      ]
+    },
+    {
+      "name": "claim: Immich #25236 (PR #33768, merged 2026-11-30)",
+      "at": "2026-12-05T01:27:19.440Z",
+      "note": {
+        "id": "claim_3",
+        "verdict": "UNCLEAR",
+        "code": "not_on_fdroid",
+        "state": "refused",
+        "version": "",
+        "android_version": "3.4.2",
+        "held_until": "",
+        "why": "UNCLEAR: No F-Droid build contains the change. PR #33768 by santoshakil (fix(mobile): keep the glide after a pan when animations are disabled), merged 2026-11-30 18:23:03 UTC. F-Droid: 3.4.2 (3040299) built from b6b4b80df113."
+      },
+      "txs": [
+        {
+          "who": "scout",
+          "call": "claim(\"bounty_3\")",
+          "value": "0",
+          "hash": "0xb77be10ffec6d35fd98840271b91ce3a7e90c8ebc0b66c0da32713d3881252f3",
+          "status": "ACCEPTED",
+          "exec": "SUCCESS",
+          "returned": "claim_3"
+        }
+      ]
+    },
+    {
+      "name": "reconcile after claims",
+      "at": "2026-12-05T01:27:35.314Z",
+      "note": {
+        "label": "two shipped claims reserved",
+        "pots": "1500000000000000000",
+        "reserved": "1000000000000000000",
+        "held": "0",
+        "owed": "1000000000000000000",
+        "expected": "3500000000000000000",
+        "balance": "3500000000000000000",
+        "ok": true
+      },
+      "txs": []
+    },
+    {
+      "name": "dispute: the reviewer stakes 10% against a shipped claim",
+      "at": "2026-12-05T04:01:39.206Z",
+      "note": {
+        "claim": "claim_1",
+        "result": "SHIPPED",
+        "bonus": "100000000000000000"
+      },
+      "txs": [
+        {
+          "who": "reviewer",
+          "call": "deposit()",
+          "value": "0.05",
+          "hash": "0x22b336e2e66071d1f916e0cd9f90066e56f8b1c23cdd7588c8c720d32ab7bcf4",
+          "status": "ACCEPTED",
+          "exec": "SUCCESS",
+          "returned": "100000000000000000"
+        },
+        {
+          "who": "reviewer",
+          "call": "dispute(\"claim_1\")",
+          "value": "0",
+          "hash": "0xd956f93535883663411ebb78e14af4e341a12d40ed21e540d5bb648ffee40ece",
+          "status": "ACCEPTED",
+          "exec": "SUCCESS",
+          "returned": "DISMISSED"
+        }
+      ]
+    },
+    {
+      "name": "refused: confirming before the survival day is over",
+      "at": "2026-12-05T04:01:46.886Z",
+      "note": "The claim is confirmed from 2026-12-06 01:23:35 UTC",
+      "txs": [
+        {
+          "who": "scout",
+          "call": "confirm(\"claim_1\")",
+          "value": "0",
+          "hash": "0x31dc462e0065264210178acc6cac71bd00e7a9e658f9c8e4ce19f9e0099903b7",
+          "status": "ACCEPTED",
+          "exec": "ERROR",
+          "refused": "The claim is confirmed from 2026-12-06 01:23:35 UTC"
+        }
+      ]
+    },
+    {
+      "name": "reconcile after the dispute",
+      "at": "2026-12-05T04:02:37.681Z",
+      "note": {
+        "label": "after the dispute",
+        "pots": "1500000000000000000",
+        "reserved": "1100000000000000000",
+        "held": "0",
+        "owed": "1000000000000000000",
+        "expected": "3600000000000000000",
+        "balance": "3600000000000000000",
+        "ok": true
+      },
+      "txs": []
     }
-  ]
+  ],
+  "bounties": {
+    "bounty_0": {
+      "app": "Immich",
+      "apple_id": "",
+      "backers_json": "[[\"0x97503c29af925a731129806193ae36054742e3e9\", \"500000000000000000\"]]",
+      "claim_id": "",
+      "deadline": "2027-02-28",
+      "fdroid_id": "app.alextran.immich",
+      "history_json": "[{\"amount\": \"500000000000000000\", \"at\": \"2026-12-05T00:14:30\", \"event\": \"opened\", \"link\": \"fdroid\", \"retro\": true}, {\"at\": \"2026-12-05T00:36:16\", \"claim\": \"claim_0\", \"code\": \"partial\", \"event\": \"claimed\", \"verdict\": \"INELIGIBLE\"}]",
+      "id": "bounty_0",
+      "issue": 31690,
+      "opened_at": "2026-12-05T00:14:30",
+      "opener": "0x97503c29af925a731129806193ae36054742e3e9",
+      "paid_total": 0,
+      "pot": "500000000000000000",
+      "prefix": "",
+      "repo": "immich-app/immich",
+      "reserved": 0,
+      "retro": true,
+      "returned_total": 0,
+      "state": "open",
+      "survival_days": 1,
+      "title": "Long images are squished when originals are loaded"
+    },
+    "bounty_1": {
+      "app": "Immich",
+      "apple_id": "1613945652",
+      "backers_json": "[[\"0x97503c29af925a731129806193ae36054742e3e9\", \"500000000000000000\"], [\"0xe1f92a0027a27128d50b5ed8671920ddbfd94739\", \"500000000000000000\"]]",
+      "claim_id": "claim_1",
+      "deadline": "2027-02-28",
+      "fdroid_id": "app.alextran.immich",
+      "history_json": "[{\"amount\": \"500000000000000000\", \"at\": \"2026-12-05T00:15:39\", \"event\": \"opened\", \"link\": \"seller_url+fdroid\", \"retro\": true}, {\"amount\": \"500000000000000000\", \"at\": \"2026-12-05T00:19:40\", \"event\": \"backed\"}, {\"at\": \"2026-12-05T01:23:35\", \"claim\": \"claim_1\", \"code\": \"shipped\", \"event\": \"claimed\", \"verdict\": \"SHIPPED\"}, {\"at\": \"2026-12-05T04:00:25\", \"claim\": \"claim_1\", \"event\": \"dispute_dismissed\"}]",
+      "id": "bounty_1",
+      "issue": 32040,
+      "opened_at": "2026-12-05T00:15:39",
+      "opener": "0x97503c29af925a731129806193ae36054742e3e9",
+      "paid_total": 0,
+      "pot": 0,
+      "prefix": "",
+      "repo": "immich-app/immich",
+      "reserved": "1100000000000000000",
+      "retro": true,
+      "returned_total": 0,
+      "state": "held",
+      "survival_days": 1,
+      "title": "[mobile] Year-only date range is formatted like a number"
+    },
+    "bounty_2": {
+      "app": "app.organicmaps",
+      "apple_id": "",
+      "backers_json": "[[\"0x97503c29af925a731129806193ae36054742e3e9\", \"500000000000000000\"]]",
+      "claim_id": "",
+      "deadline": "2027-02-28",
+      "fdroid_id": "app.organicmaps",
+      "history_json": "[{\"amount\": \"500000000000000000\", \"at\": \"2026-12-05T00:16:54\", \"event\": \"opened\", \"link\": \"fdroid\", \"retro\": true}, {\"at\": \"2026-12-05T01:24:50\", \"claim\": \"claim_2\", \"code\": \"fdroid_not_published\", \"event\": \"claimed\", \"verdict\": \"UNCLEAR\"}]",
+      "id": "bounty_2",
+      "issue": 12661,
+      "opened_at": "2026-12-05T00:16:54",
+      "opener": "0x97503c29af925a731129806193ae36054742e3e9",
+      "paid_total": 0,
+      "pot": "500000000000000000",
+      "prefix": "",
+      "repo": "organicmaps/organicmaps",
+      "reserved": 0,
+      "retro": true,
+      "returned_total": 0,
+      "state": "open",
+      "survival_days": 1,
+      "title": "[android] Place page view is incorrectly clipped"
+    },
+    "bounty_3": {
+      "app": "Immich",
+      "apple_id": "",
+      "backers_json": "[[\"0x97503c29af925a731129806193ae36054742e3e9\", \"500000000000000000\"]]",
+      "claim_id": "",
+      "deadline": "2027-02-28",
+      "fdroid_id": "app.alextran.immich",
+      "history_json": "[{\"amount\": \"500000000000000000\", \"at\": \"2026-12-05T00:18:10\", \"event\": \"opened\", \"link\": \"fdroid\", \"retro\": true}, {\"at\": \"2026-12-05T01:26:05\", \"claim\": \"claim_3\", \"code\": \"not_on_fdroid\", \"event\": \"claimed\", \"verdict\": \"UNCLEAR\"}]",
+      "id": "bounty_3",
+      "issue": 25236,
+      "opened_at": "2026-12-05T00:18:10",
+      "opener": "0x97503c29af925a731129806193ae36054742e3e9",
+      "paid_total": 0,
+      "pot": "500000000000000000",
+      "prefix": "",
+      "repo": "immich-app/immich",
+      "reserved": 0,
+      "retro": true,
+      "returned_total": 0,
+      "state": "open",
+      "survival_days": 1,
+      "title": "Zoom panning jumping around with reduced animations android"
+    }
+  },
+  "claims": {
+    "claim_0": {
+      "amount": 0,
+      "android_code": 3040299,
+      "android_version": "3.4.2",
+      "author": "santoshakil",
+      "author_wallet": "",
+      "bonus": 0,
+      "bounty_id": "bounty_0",
+      "claimer": "0x5c30cb80106cf3611cce210e83655b560af762e1",
+      "code": "partial",
+      "confirm_json": "",
+      "dispute_json": "",
+      "disputed_by": "",
+      "held_until": "",
+      "id": "claim_0",
+      "reading_json": "{\"code\": \"partial\", \"facts\": {\"android\": {\"code\": 3040299, \"commit\": \"b6b4b80df113656bfa4872cab31c7319e89438a9\", \"version\": \"3.4.2\"}, \"change\": {\"author\": \"santoshakil\", \"kind\": \"pr\", \"merged_at\": \"2026-10-08T17:10:41\", \"number\": 32213, \"sha\": \"135aba5d820dac6d74d0a2240f6cac9c21601a79\", \"title\": \"fix(mobile): stop long images squishing on android\"}, \"closed_at\": \"2026-10-08T17:10:43\", \"issue_state\": \"closed\", \"reason\": \"completed\", \"title\": \"Long images are squished when originals are loaded\"}, \"judged\": {\"delivers\": \"PARTIAL\", \"reason\": \"It extends the iOS-style long-side cap to Android so very long images no longer squish on most devices, but the issue asks for an actual solution rather than a size-limiting workaround, and the PR admits GPUs with lower texture limits (8192/4096) still squish and that it caps image size instead of r\"}, \"packet_sha256\": \"86024574a80f99ced0119591955007f3342507773b6471f2048ebfc5d60bbffc\", \"read_at\": \"2026-12-05T00:36:16\", \"state\": \"ok\", \"verdict\": \"INELIGIBLE\"}",
+      "state": "refused",
+      "submitted_at": "2026-12-05T00:36:16",
+      "verdict": "INELIGIBLE",
+      "version": "",
+      "why": "INELIGIBLE: The change only partly does what the issue asked. PR #32213 by santoshakil (fix(mobile): stop long images squishing on android), merged 2026-10-08 17:10:41 UTC. F-Droid: 3.4.2 (3040299) built from b6b4b80df113. Model: PARTIAL, It extends the iOS-style long-side cap to Android so very long images no longer squish on most devices, but the issue asks for an actual solution rather than a size-limiting workaround, and the PR adm"
+    },
+    "claim_1": {
+      "amount": "1000000000000000000",
+      "android_code": 3040299,
+      "android_version": "3.4.2",
+      "author": "devyourown",
+      "author_wallet": "",
+      "bonus": "100000000000000000",
+      "bounty_id": "bounty_1",
+      "claimer": "0x5c30cb80106cf3611cce210e83655b560af762e1",
+      "code": "shipped",
+      "confirm_json": "",
+      "dispute_json": "{\"code\": \"shipped\", \"facts\": {\"android\": {\"code\": 3040299, \"commit\": \"b6b4b80df113656bfa4872cab31c7319e89438a9\", \"version\": \"3.4.2\"}, \"app\": {\"released\": \"2026-11-19T05:29:28\", \"version\": \"v3.4.2\"}, \"change\": {\"author\": \"devyourown\", \"kind\": \"pr\", \"merged_at\": \"2026-10-08T10:33:38\", \"number\": 32159, \"sha\": \"02481deb145416ed1600bf2928c3562577a39600\", \"title\": \"fix(mobile): format year filter chip without thousands separator\"}, \"closed_at\": \"2026-10-08T10:33:40\", \"issue_state\": \"closed\", \"reason\": \"completed\", \"release\": {\"published\": \"2026-11-18T20:14:51\", \"tag\": \"v3.4.2\", \"version\": \"3.4.2\"}, \"title\": \"[mobile] Year-only date range is formatted like a number\"}, \"judged\": {\"delivers\": \"FULL\", \"reason\": \"The change removes the thousands separator from the year filter chip in the mobile app, directly addressing the bug reported in the issue.\"}, \"read_at\": \"2026-12-05T04:00:25\", \"state\": \"ok\", \"verdict\": \"SHIPPED\"}",
+      "disputed_by": "0x8b46bc5df92cf9c40acde6eff10e3849c5501f31",
+      "held_until": "2026-12-06T01:23:35",
+      "id": "claim_1",
+      "reading_json": "{\"code\": \"shipped\", \"facts\": {\"android\": {\"code\": 3040299, \"commit\": \"b6b4b80df113656bfa4872cab31c7319e89438a9\", \"version\": \"3.4.2\"}, \"app\": {\"released\": \"2026-11-19T05:29:28\", \"version\": \"v3.4.2\"}, \"change\": {\"author\": \"devyourown\", \"kind\": \"pr\", \"merged_at\": \"2026-10-08T10:33:38\", \"number\": 32159, \"sha\": \"02481deb145416ed1600bf2928c3562577a39600\", \"title\": \"fix(mobile): format year filter chip without thousands separator\"}, \"closed_at\": \"2026-10-08T10:33:40\", \"issue_state\": \"closed\", \"reason\": \"completed\", \"release\": {\"published\": \"2026-11-18T20:14:51\", \"tag\": \"v3.4.2\", \"version\": \"3.4.2\"}, \"title\": \"[mobile] Year-only date range is formatted like a number\"}, \"judged\": {\"delivers\": \"FULL\", \"reason\": \"The change overrides the year message parameter to remain a string, preventing MessageFormat from adding a thousands separator and producing the correctly localized year-only filter chip.\"}, \"packet_sha256\": \"015e29991accc0d16e8263e561c73693730f439b39705ba750dfcae64a93a797\", \"read_at\": \"2026-12-05T01:23:35\", \"state\": \"ok\", \"verdict\": \"SHIPPED\"}",
+      "state": "held",
+      "submitted_at": "2026-12-05T01:23:35",
+      "verdict": "SHIPPED",
+      "version": "3.4.2",
+      "why": "SHIPPED: Closed by a change that delivers it, in every store named. PR #32159 by devyourown (fix(mobile): format year filter chip without thousands separator), merged 2026-10-08 10:33:38 UTC. In release v3.4.2. App Store: v3.4.2 since 2026-11-19. F-Droid: 3.4.2 (3040299) built from b6b4b80df113. Model: FULL, The change overrides the year message parameter to remain a string, preventing MessageFormat from adding a thousands separator and producing the correctly localized year-only filter chip."
+    },
+    "claim_2": {
+      "amount": 0,
+      "android_code": 26111139,
+      "android_version": "2026.11.11-39-FDroid",
+      "author": "strider-dunadan",
+      "author_wallet": "",
+      "bonus": 0,
+      "bounty_id": "bounty_2",
+      "claimer": "0x5c30cb80106cf3611cce210e83655b560af762e1",
+      "code": "fdroid_not_published",
+      "confirm_json": "",
+      "dispute_json": "",
+      "disputed_by": "",
+      "held_until": "",
+      "id": "claim_2",
+      "reading_json": "{\"code\": \"fdroid_not_published\", \"facts\": {\"android\": {\"code\": 26111139, \"commit\": \"5c0c5ec0a706b9bea17b4d5b0b40e7b60f916a13\", \"version\": \"2026.11.11-39-FDroid\"}, \"change\": {\"author\": \"strider-dunadan\", \"kind\": \"pr\", \"merged_at\": \"2026-12-01T22:25:07\", \"number\": 14481, \"sha\": \"5c92892b537bf87d9d066000c2702c33397e5680\", \"title\": \"[android] Fix place page hidden over the map in fullscreen mode\"}, \"closed_at\": \"2026-12-01T22:25:09\", \"issue_state\": \"closed\", \"reason\": \"completed\", \"title\": \"[android] Place page view is incorrectly clipped\"}, \"packet_sha256\": \"b9a73d026c1e5eebeb9923d6af7f550490797422b78e53d3ba805a814d078320\", \"read_at\": \"2026-12-05T01:24:50\", \"state\": \"ok\", \"verdict\": \"UNCLEAR\"}",
+      "state": "refused",
+      "submitted_at": "2026-12-05T01:24:50",
+      "verdict": "UNCLEAR",
+      "version": "",
+      "why": "UNCLEAR: F-Droid built the change but does not offer it yet. PR #14481 by strider-dunadan ([android] Fix place page hidden over the map in fullscreen mode), merged 2026-12-01 22:25:07 UTC. F-Droid: 2026.11.11-39-FDroid (26111139) built from 5c0c5ec0a706."
+    },
+    "claim_3": {
+      "amount": 0,
+      "android_code": 3040299,
+      "android_version": "3.4.2",
+      "author": "santoshakil",
+      "author_wallet": "",
+      "bonus": 0,
+      "bounty_id": "bounty_3",
+      "claimer": "0x5c30cb80106cf3611cce210e83655b560af762e1",
+      "code": "not_on_fdroid",
+      "confirm_json": "",
+      "dispute_json": "",
+      "disputed_by": "",
+      "held_until": "",
+      "id": "claim_3",
+      "reading_json": "{\"code\": \"not_on_fdroid\", \"facts\": {\"android\": {\"code\": 3040299, \"commit\": \"b6b4b80df113656bfa4872cab31c7319e89438a9\", \"version\": \"3.4.2\"}, \"change\": {\"author\": \"santoshakil\", \"kind\": \"pr\", \"merged_at\": \"2026-11-30T18:23:03\", \"number\": 33768, \"sha\": \"eccbd18f5c596c6cbdd34ccf0e1fcf065358cd61\", \"title\": \"fix(mobile): keep the glide after a pan when animations are disabled\"}, \"closed_at\": \"2026-11-30T18:23:05\", \"issue_state\": \"closed\", \"reason\": \"completed\", \"title\": \"Zoom panning jumping around with reduced animations android\"}, \"packet_sha256\": \"2f7ac6ee4787bca49c12550dd0a7ba2200ae774e46c8d358fd4bc3d8baf7cbac\", \"read_at\": \"2026-12-05T01:26:05\", \"state\": \"ok\", \"verdict\": \"UNCLEAR\"}",
+      "state": "refused",
+      "submitted_at": "2026-12-05T01:26:05",
+      "verdict": "UNCLEAR",
+      "version": "",
+      "why": "UNCLEAR: No F-Droid build contains the change. PR #33768 by santoshakil (fix(mobile): keep the glide after a pan when animations are disabled), merged 2026-11-30 18:23:03 UTC. F-Droid: 3.4.2 (3040299) built from b6b4b80df113."
+    }
+  },
+  "totals": {
+    "pots": "1500000000000000000",
+    "reserved": "1100000000000000000",
+    "held": "0",
+    "owed": "1000000000000000000",
+    "expected_balance": "3600000000000000000",
+    "withdrawn": "0"
+  }
 }

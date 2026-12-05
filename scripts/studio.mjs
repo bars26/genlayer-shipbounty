@@ -104,7 +104,7 @@ export async function write(c, who, functionName, args, value = 0n, { expectErro
         console.log(`  -> refused as designed: ${msg}`);
         return row;
       }
-      if (exec !== "SUCCESS") throw new Error(`${functionName} executed with ${exec}`);
+      if (exec !== "SUCCESS") throw new Error(`${functionName} executed with ${exec}${typeof first?.result?.payload === "string" ? `: ${first.result.payload}` : ""}`);
       return row;
     } catch (err) {
       const msg = String(err?.message || err);

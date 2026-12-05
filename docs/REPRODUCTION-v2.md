@@ -12,15 +12,24 @@ Contract [`0x7B327c09C4A75D0ca9a3a891AB26c2C6c99BaAF0`](https://explorer-studio.
 
 | Bounty | Issue (real) | App | Stores | Retroactive | State |
 |---|---|---|---|---|---|
-
+| bounty_0 | [immich-app/immich#31690](https://github.com/immich-app/immich/issues/31690): Long images are squished when originals are loaded | Immich | [F-Droid](https://f-droid.org/packages/app.alextran.immich/) | yes | open |
+| bounty_1 | [immich-app/immich#32040](https://github.com/immich-app/immich/issues/32040): [mobile] Year-only date range is formatted like a number | Immich | [App Store](https://apps.apple.com/app/id1613945652) + [F-Droid](https://f-droid.org/packages/app.alextran.immich/) | yes | held |
+| bounty_2 | [organicmaps/organicmaps#12661](https://github.com/organicmaps/organicmaps/issues/12661): [android] Place page view is incorrectly clipped | app.organicmaps | [F-Droid](https://f-droid.org/packages/app.organicmaps/) | yes | open |
+| bounty_3 | [immich-app/immich#25236](https://github.com/immich-app/immich/issues/25236): Zoom panning jumping around with reduced animations android | Immich | [F-Droid](https://f-droid.org/packages/app.alextran.immich/) | yes | open |
 
 ### Claims
 
 | Claim | Change | Shipping version read | Model | Ruling | State |
 |---|---|---|---|---|---|
+| claim_0 (bounty_0) | [PR #32213](https://github.com/immich-app/immich/pull/32213) by santoshakil, merged 2026-10-08 17:10:41 | F-Droid 3.4.2 (3040299), built from [b6b4b80df1](https://github.com/immich-app/immich/commit/b6b4b80df113656bfa4872cab31c7319e89438a9) | PARTIAL | **INELIGIBLE** partial | refused |
+| claim_1 (bounty_1) | [PR #32159](https://github.com/immich-app/immich/pull/32159) by devyourown, merged 2026-10-08 10:33:38 | App Store v3.4.2, release v3.4.2; F-Droid 3.4.2 (3040299), built from [b6b4b80df1](https://github.com/immich-app/immich/commit/b6b4b80df113656bfa4872cab31c7319e89438a9) | FULL | **SHIPPED** shipped | held (from 2026-12-06 01:23:35) |
+| claim_2 (bounty_2) | [PR #14481](https://github.com/organicmaps/organicmaps/pull/14481) by strider-dunadan, merged 2026-12-01 22:25:07 | F-Droid 2026.11.11-39-FDroid (26111139), built from [5c0c5ec0a7](https://github.com/organicmaps/organicmaps/commit/5c0c5ec0a706b9bea17b4d5b0b40e7b60f916a13) | — | **UNCLEAR** fdroid_not_published | refused |
+| claim_3 (bounty_3) | [PR #33768](https://github.com/immich-app/immich/pull/33768) by santoshakil, merged 2026-11-30 18:23:03 | F-Droid 3.4.2 (3040299), built from [b6b4b80df1](https://github.com/immich-app/immich/commit/b6b4b80df113656bfa4872cab31c7319e89438a9) | — | **UNCLEAR** not_on_fdroid | refused |
 
-
-
+- **claim_0**: INELIGIBLE: The change only partly does what the issue asked. PR #32213 by santoshakil (fix(mobile): stop long images squishing on android), merged 2026-10-08 17:10:41 UTC. F-Droid: 3.4.2 (3040299) built from b6b4b80df113. Model: PARTIAL, It extends the iOS-style long-side cap to Android so very long images no longer squish on most devices, but the issue asks for an actual solution rather than a size-limiting workaround, and the PR adm
+- **claim_1**: SHIPPED: Closed by a change that delivers it, in every store named. PR #32159 by devyourown (fix(mobile): format year filter chip without thousands separator), merged 2026-10-08 10:33:38 UTC. In release v3.4.2. App Store: v3.4.2 since 2026-11-19. F-Droid: 3.4.2 (3040299) built from b6b4b80df113. Model: FULL, The change overrides the year message parameter to remain a string, preventing MessageFormat from adding a thousands separator and producing the correctly localized year-only filter chip. **Disputed** at 2026-12-05T04:00:25 UTC: read again, DISMISSED (still shipped); the stake, 0.1 GEN, joined the author's payment.
+- **claim_2**: UNCLEAR: F-Droid built the change but does not offer it yet. PR #14481 by strider-dunadan ([android] Fix place page hidden over the map in fullscreen mode), merged 2026-12-01 22:25:07 UTC. F-Droid: 2026.11.11-39-FDroid (26111139) built from 5c0c5ec0a706.
+- **claim_3**: UNCLEAR: No F-Droid build contains the change. PR #33768 by santoshakil (fix(mobile): keep the glide after a pan when animations are disabled), merged 2026-11-30 18:23:03 UTC. F-Droid: 3.4.2 (3040299) built from b6b4b80df113.
 
 ### Steps
 
@@ -34,12 +43,22 @@ Contract [`0x7B327c09C4A75D0ca9a3a891AB26c2C6c99BaAF0`](https://explorer-studio.
 | 2026-12-05 00:19 | refused: Immich's repo with Organic Maps' F-Droid package | F-Droid builds app.organicmaps from organicmaps/organicmaps, not immich-app/immich | [0x2673e76a…](https://explorer-studio.genlayer.com/tx/0x2673e76a1385d408af327fb54ac7e934f55f83502d0d2a8923b96acbcd4cce50) ACCEPTED |
 | 2026-12-05 00:19 | backer adds 0.5 GEN to the two-store bounty | ok | [0x1b2153db…](https://explorer-studio.genlayer.com/tx/0x1b2153db4f2051feea481cde81b500200b7573d59f121d4361a945eee955e9f4) ACCEPTED, [0x8f7c4188…](https://explorer-studio.genlayer.com/tx/0x8f7c4188ff0e581604d3e2f020574b4d009c1a9eed26906625c594d98b004c2b) ACCEPTED |
 | 2026-12-05 00:20 | reconcile after opening | books match |  |
+| 2026-12-05 00:37 | claim: Immich #31690 (PR #32213; F-Droid 3.4.2) | INELIGIBLE partial | [0x660de9ec…](https://explorer-studio.genlayer.com/tx/0x660de9ecfc932eab59b11378dac5e9bbb2ffa047de6e8bcc4ed49229c0b10263) UNDETERMINED, [0x3f9da820…](https://explorer-studio.genlayer.com/tx/0x3f9da8205b92f4e6a4e6a1a65f54919a2cae5603a7623d4ecb702fa6724be4dd) ACCEPTED |
+| 2026-12-05 01:24 | claim: Immich #32040 (PR #32159; App Store v3.4.2 + F-Droid 3.4.2) | SHIPPED shipped | [0xae4d25a5…](https://explorer-studio.genlayer.com/tx/0xae4d25a55629affd3e72e84a15e483ac8fa8a85fdfdff9759f7100ccc7d56119) ACCEPTED, [0xae2b7f8f…](https://explorer-studio.genlayer.com/tx/0xae2b7f8f71999db0c4e363a7d3e55e70c6060c4161ebc15cb721e79c6ff1c67c) ACCEPTED, [0x336f2197…](https://explorer-studio.genlayer.com/tx/0x336f219702b98adf3002ea8dc46aa2b1fb97bc140b014219a3fd1891923c46d6) ACCEPTED, [0xf7e32a6b…](https://explorer-studio.genlayer.com/tx/0xf7e32a6b06176b273b84f838f8b1a19568c0af0ba0e9a509a90e2eab2ac54b04) ACCEPTED |
+| 2026-12-05 01:26 | claim: Organic Maps #12661 (PR #14481, merged 2026-12-01) | UNCLEAR fdroid_not_published | [0x4d068df7…](https://explorer-studio.genlayer.com/tx/0x4d068df7bc6b42ad2cfe12412c400b63e28c6f0d9835d18410ded054d1388388) ACCEPTED |
+| 2026-12-05 01:27 | claim: Immich #25236 (PR #33768, merged 2026-11-30) | UNCLEAR not_on_fdroid | [0xb77be10f…](https://explorer-studio.genlayer.com/tx/0xb77be10ffec6d35fd98840271b91ce3a7e90c8ebc0b66c0da32713d3881252f3) ACCEPTED |
+| 2026-12-05 01:27 | reconcile after claims | books match |  |
+| 2026-12-05 04:01 | dispute: the reviewer stakes 10% against a shipped claim | dispute SHIPPED | [0x22b336e2…](https://explorer-studio.genlayer.com/tx/0x22b336e2e66071d1f916e0cd9f90066e56f8b1c23cdd7588c8c720d32ab7bcf4) ACCEPTED, [0xd956f935…](https://explorer-studio.genlayer.com/tx/0xd956f93535883663411ebb78e14af4e341a12d40ed21e540d5bb648ffee40ece) ACCEPTED |
+| 2026-12-05 04:01 | refused: confirming before the survival day is over | The claim is confirmed from 2026-12-06 01:23:35 UTC | [0x31dc462e…](https://explorer-studio.genlayer.com/tx/0x31dc462e0065264210178acc6cac71bd00e7a9e658f9c8e4ce19f9e0099903b7) ACCEPTED |
+| 2026-12-05 04:02 | reconcile after the dispute | books match |  |
 
 ### Books
 
 | After | totals() expects | Contract balance | |
 |---|---|---|---|
 | four bounties open | 3.5 GEN | 3.5 GEN | OK |
+| two shipped claims reserved | 3.5 GEN | 3.5 GEN | OK |
+| after the dispute | 3.6 GEN | 3.6 GEN | OK |
 
 ## Bradbury testnet (Phase 3)
 
@@ -49,15 +68,21 @@ Contract [`0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29`](https://scan.bradbury.ge
 
 | Bounty | Issue (real) | App | Stores | Retroactive | State |
 |---|---|---|---|---|---|
-
+| bounty_0 | [immich-app/immich#31690](https://github.com/immich-app/immich/issues/31690): Long images are squished when originals are loaded | Immich | [F-Droid](https://f-droid.org/packages/app.alextran.immich/) | yes | open |
+| bounty_1 | [immich-app/immich#32040](https://github.com/immich-app/immich/issues/32040): [mobile] Year-only date range is formatted like a number | Immich | [App Store](https://apps.apple.com/app/id1613945652) + [F-Droid](https://f-droid.org/packages/app.alextran.immich/) | yes | held |
+| bounty_2 | [organicmaps/organicmaps#12661](https://github.com/organicmaps/organicmaps/issues/12661): [android] Place page view is incorrectly clipped | app.organicmaps | [F-Droid](https://f-droid.org/packages/app.organicmaps/) | yes | open |
 
 ### Claims
 
 | Claim | Change | Shipping version read | Model | Ruling | State |
 |---|---|---|---|---|---|
+| claim_0 (bounty_0) | [PR #32213](https://github.com/immich-app/immich/pull/32213) by santoshakil, merged 2026-10-08 17:10:41 | F-Droid 3.4.2 (3040299), built from [b6b4b80df1](https://github.com/immich-app/immich/commit/b6b4b80df113656bfa4872cab31c7319e89438a9) | PARTIAL | **INELIGIBLE** partial | refused |
+| claim_1 (bounty_1) | [PR #32159](https://github.com/immich-app/immich/pull/32159) by devyourown, merged 2026-10-08 10:33:38 | App Store v3.4.2, release v3.4.2; F-Droid 3.4.2 (3040299), built from [b6b4b80df1](https://github.com/immich-app/immich/commit/b6b4b80df113656bfa4872cab31c7319e89438a9) | FULL | **SHIPPED** shipped | held (from 2026-12-06 00:24:59) |
+| claim_2 (bounty_2) | [PR #14481](https://github.com/organicmaps/organicmaps/pull/14481) by strider-dunadan, merged 2026-12-01 22:25:07 | F-Droid 2026.11.11-39-FDroid (26111139), built from [5c0c5ec0a7](https://github.com/organicmaps/organicmaps/commit/5c0c5ec0a706b9bea17b4d5b0b40e7b60f916a13) | — | **UNCLEAR** fdroid_not_published | refused |
 
-
-
+- **claim_0**: INELIGIBLE: The change only partly does what the issue asked. PR #32213 by santoshakil (fix(mobile): stop long images squishing on android), merged 2026-10-08 17:10:41 UTC. F-Droid: 3.4.2 (3040299) built from b6b4b80df113. Model: PARTIAL, The change fixes the squishing on Android for the tested/common case by capping long images, but it is still a workaround that may fail on devices with lower GPU limits and does not fully solve the un
+- **claim_1**: SHIPPED: Closed by a change that delivers it, in every store named. PR #32159 by devyourown (fix(mobile): format year filter chip without thousands separator), merged 2026-10-08 10:33:38 UTC. In release v3.4.2. App Store: v3.4.2 since 2026-11-19. F-Droid: 3.4.2 (3040299) built from b6b4b80df113. Model: FULL, The change directly fixes the mobile year-only date range chip by preventing thousands separators in the year formatting and adds a test verifying the correct output. **Disputed** at 2026-12-05T00:27:30 UTC: read again, DISMISSED (still shipped); the stake, 0.05 GEN, joined the author's payment.
+- **claim_2**: UNCLEAR: F-Droid built the change but does not offer it yet. PR #14481 by strider-dunadan ([android] Fix place page hidden over the map in fullscreen mode), merged 2026-12-01 22:25:07 UTC. F-Droid: 2026.11.11-39-FDroid (26111139) built from 5c0c5ec0a706.
 
 ### Steps
 
@@ -70,9 +95,17 @@ Contract [`0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29`](https://scan.bradbury.ge
 | 2026-12-05 00:24 | open: Organic Maps #12661, Android only | bounty_2 | [0xbe553394…](https://scan.bradbury.genlayer.com/tx/0xbe55339423be87166c74856b6aa4d44b40b53156e7db6b1af2b5d77a6da75d82) ACCEPTED [RETURN/RETURN/RETURN/RETURN/RETURN] |
 | 2026-12-05 00:24 | reconcile after opening | books match |  |
 | 2026-12-05 00:24 | claim: Immich #31690 | INELIGIBLE partial | [0xb15ecee1…](https://scan.bradbury.genlayer.com/tx/0xb15ecee12fe6e026d78627ec4480a172a74b4e006686ea79f2d5c844467f6556) ACCEPTED [RETURN/RETURN/RETURN/RETURN/TIMEOUT] |
+| 2026-12-05 00:25 | claim: Immich #32040 | SHIPPED shipped | [0xe329ff6b…](https://scan.bradbury.genlayer.com/tx/0xe329ff6b9ddd81abc426828274714d14574ebf70a95aeb14cf1b44bbbf64ae97) ACCEPTED [RETURN/RETURN/RETURN/NONDET_DISAGREE/RETURN] |
+| 2026-12-05 00:26 | claim: Organic Maps #12661 | UNCLEAR fdroid_not_published | [0xa05e51fe…](https://scan.bradbury.genlayer.com/tx/0xa05e51feea6a0b9a8e899a884a4d16485f17b606f297c24482f7d111b69fa7ea) ACCEPTED [RETURN/RETURN/RETURN/RETURN/RETURN] |
+| 2026-12-05 00:26 | reconcile after claims | books match |  |
+| 2026-12-05 00:28 | dispute: the reviewer stakes 10% against a shipped claim | dispute SHIPPED | [0x3fc040eb…](https://scan.bradbury.genlayer.com/tx/0x3fc040eb80cb7416d8b1c6cac6b4940d90b111c77f14c4781f896d2b8e60c2f9) ACCEPTED [NONDET_DISAGREE/RETURN/RETURN/RETURN/RETURN] |
+| 2026-12-05 00:28 | refused: confirming before the survival day is over | refused | [0x5fe8af0e…](https://scan.bradbury.genlayer.com/tx/0x5fe8af0e57d9c8c60d6ab240c79515239ef9087a16e74bddeec1640af0c74c43) ACCEPTED [ERROR/ERROR/ERROR/ERROR/ERROR] |
+| 2026-12-05 00:28 | reconcile after the dispute | books match |  |
 
 ### Books
 
 | After | totals() expects | Contract balance | |
 |---|---|---|---|
 | three bounties open | 1.6 GEN | 1.6 GEN | OK |
+| shipped claims reserved | 1.6 GEN | 1.6 GEN | OK |
+| after the dispute | 1.65 GEN | 1.65 GEN | OK |

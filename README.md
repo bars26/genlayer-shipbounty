@@ -99,7 +99,18 @@ published on both the App Store and F-Droid. Every transaction, ruling and recon
   the survival day is over.
 - `totals()` matched the contract's on-chain balance at every step.
 
-<!-- STUDIO_V2_RESULTS -->
+**GenLayer Studio**, `scripts/demo-v2.mjs`, the same three cases plus one more, with the same rulings:
+
+| Claim | Issue (real) | Ruling |
+|---|---|---|
+| `claim_0` | Immich #31690 (F-Droid only): PR #32213 | **INELIGIBLE** `partial`, as on Bradbury |
+| `claim_1` | Immich #32040 (App Store **and** F-Droid, two backers, 1 GEN): PR #32159 | **SHIPPED** in both stores; disputed with 0.1 GEN, **dismissed** (the stake joined the payment) |
+| `claim_2` | Organic Maps #12661 (F-Droid only): PR #14481 | **UNCLEAR** `fdroid_not_published` |
+| `claim_3` | Immich #25236 (F-Droid only): PR #33768, merged 2026-11-30, after the build F-Droid offers (3.4.2) | **UNCLEAR** `not_on_fdroid`: no F-Droid build contains the change yet |
+
+- **Refused, taking nothing:** the same package mismatch and
+  confirming before the survival day.
+- `totals()` matched the contract's on-chain balance at every step.
 
 
 ## Why GenLayer
