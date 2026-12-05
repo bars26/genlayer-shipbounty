@@ -60,7 +60,7 @@ const WRITE_EFFECT: Record<string, string> = {
   deposit: "nothing was credited",
   open_bounty: "no bounty was opened (the deposit stays credited)",
   back: "nothing was added to the bounty",
-  claim: "no claim was recorded (validators may have failed to read GitHub or the App Store, or to agree)",
+  claim: "no claim was recorded (validators may have failed to read GitHub or a store, or to agree)",
   confirm: "nothing was confirmed",
   dispute: "the dispute was not recorded and no stake was taken",
   collect: "nothing was sent to the author",
@@ -79,6 +79,7 @@ export interface OpenBountyInput {
   repo: string;
   issue: number;
   appleId: string;
+  fdroidId: string;
   tagPrefix: string;
   deadline: string;
   survivalDays: number;
@@ -140,7 +141,7 @@ class ShipBounty {
   }
   /** The first backing comes from the caller's credit: deposit it first (open_bounty itself sends no GEN). */
   openBounty(b: OpenBountyInput, onProgress?: (p: TxProgress) => void) {
-    return this.write("open_bounty", [b.repo, BigInt(b.issue), b.appleId, b.tagPrefix, b.deadline, BigInt(b.survivalDays), b.amount], 0n, onProgress);
+    return this.write("open_bounty", [b.repo, BigInt(b.issue), b.appleId, b.fdroidId, b.tagPrefix, b.deadline, BigInt(b.survivalDays), b.amount], 0n, onProgress);
   }
   back = (id: string, amount: bigint, onProgress?: (p: TxProgress) => void) => this.write("back", [id, amount], 0n, onProgress);
   claim = (id: string, onProgress?: (p: TxProgress) => void) => this.write("claim", [id], 0n, onProgress);

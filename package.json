@@ -4,5 +4,11 @@
   "private": true,
   "devDependencies": {
     "genlayer-js": "2.0.0"
+  },
+  "scripts": {
+    "postinstall": "node scripts/patch-genlayer-js.mjs"
+  },
+  "dependencies": {
+    "genlayer-js-bradbury": "npm:genlayer-js@2.2.0"
   }
 }

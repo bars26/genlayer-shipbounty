@@ -8,6 +8,7 @@ import {
   STATE_TEXT,
   VERDICT_STYLE,
   appUrl,
+  fdroidUrl,
   backersOf,
   changeUrl,
   formatGen,
@@ -15,6 +16,7 @@ import {
   parseGen,
   parseJson,
   readingOf,
+  storesOf,
   todayUtc,
   wei,
   type Bounty,
@@ -58,10 +60,11 @@ function ClaimRow({ claim: c, bounty: b }: { claim: Claim; bounty: Bounty }) {
           <span className="text-xs text-muted-foreground"> by {f.change.author}, merged {f.change.merged_at.replace("T", " ")} UTC</span>
         </p>
       )}
-      {(f?.release?.tag || f?.app?.version) && (
+      {(f?.release?.tag || f?.app?.version || f?.android?.version) && (
         <p className="text-xs text-muted-foreground">
-          {f?.release?.tag ? `In release ${f.release.tag}` : "No release with it"}
+          {f?.release?.tag ? `In release ${f.release.tag}` : b.apple_id ? "No release with it" : ""}
           {f?.app?.version ? ` · App Store ${f.app.version} since ${f.app.released.slice(0, 10)}` : ""}
+          {f?.android?.version ? ` · F-Droid ${f.android.version} (${f.android.code}) built from ${f.android.commit.slice(0, 12)}` : ""}
         </p>
       )}
       {g.judged && (
@@ -78,7 +81,9 @@ function ClaimRow({ claim: c, bounty: b }: { claim: Claim; bounty: Bounty }) {
       )}
       {confirm && (
         <p className="text-xs text-muted-foreground">
-          Confirmed at {confirm.read_at?.replace("T", " ")} UTC: issue {confirm.still_closed ? "still closed" : "reopened"}, App Store {confirm.app_version}; wallet in{" "}
+          Confirmed at {confirm.read_at?.replace("T", " ")} UTC: issue {confirm.still_closed ? "still closed" : "reopened"}
+          {confirm.app_version ? `, App Store ${confirm.app_version}` : ""}
+          {confirm.fdroid_version ? `, F-Droid ${confirm.fdroid_version}` : ""}; wallet in{" "}
           {c.author}&apos;s GitHub bio: {confirm.wallet ? short(confirm.wallet) : "none yet"}.
         </p>
       )}
@@ -139,10 +144,22 @@ export function BountyCard({ bounty: b, claims, highlight }: { bounty: Bounty; c
         </h3>
         <p className="text-sm text-muted-foreground">
           {b.repo}#{String(b.issue)} ·{" "}
-          <a href={appUrl(b.apple_id)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 align-middle hover:underline">
+          <span className="inline-flex items-center gap-1 align-middle">
             <Smartphone className="w-3.5 h-3.5" /> {b.app}
-          </a>{" "}
-          · claims until {b.deadline} · paid once the App Store version is out {String(b.survival_days)} days
+          </span>
+          {b.apple_id ? (
+            <>
+              {" "}·{" "}
+              <a href={appUrl(b.apple_id)} target="_blank" rel="noopener noreferrer" className="hover:underline">App Store</a>
+            </>
+          ) : null}
+          {b.fdroid_id ? (
+            <>
+              {" "}·{" "}
+              <a href={fdroidUrl(b.fdroid_id)} target="_blank" rel="noopener noreferrer" className="hover:underline">F-Droid</a>
+            </>
+          ) : null}{" "}
+          · claims until {b.deadline} · paid once the {storesOf(b)} version is out {String(b.survival_days)} {Number(b.survival_days) === 1 ? "day" : "days"}
           {b.prefix ? ` · tags ${b.prefix}…` : ""}
         </p>
         <dl className="grid grid-cols-3 gap-2 text-xs pt-1">
@@ -173,7 +190,7 @@ export function BountyCard({ bounty: b, claims, highlight }: { bounty: Bounty; c
             {open && (
               <>
                 <Button size="sm" onClick={() => write({ kind: "claim", bountyId: b.id })} disabled={!!pending}>
-                  {pending === `claim:${b.id}` && <Loader2 className="w-4 h-4 animate-spin" />} Claim (validators read GitHub and the App Store)
+                  {pending === `claim:${b.id}` && <Loader2 className="w-4 h-4 animate-spin" />} Claim (validators read GitHub and the {storesOf(b)})
                 </Button>
                 <div className="flex items-center gap-1">
                   <Input className="h-8 w-20" value={more} onChange={(e) => setMore(e.target.value)} inputMode="decimal" aria-label="Amount to add" />

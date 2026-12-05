@@ -1,0 +1,544 @@
+{
+  "network": "bradbury",
+  "version": "v2",
+  "contract": "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29",
+  "accounts": {
+    "funder": "0x8A52cD7EE73EA27BFA45BD908607860a24E661F8",
+    "scout": "0x1cfF3f6F0E1aeA4665D1E133372171637e6f0Fc2",
+    "reviewer": "0x463Dc91Ce7fFDDade35866d89E0a4EbA410f62d6"
+  },
+  "steps": [
+    {
+      "name": "funder deposits 1.6 GEN",
+      "at": "2026-12-05T00:22:14.898Z",
+      "note": "ok",
+      "txs": [
+        {
+          "who": "funder",
+          "call": "deposit()",
+          "value": "1.6000",
+          "ok": true,
+          "hash": "0x243262df96f1974a0cf2bd7c94de7d04b4ea8f2e80f5cec6ff984bbf2ac2a034",
+          "status": "ACCEPTED",
+          "execution": "FINISHED_WITH_RETURN",
+          "votes": [
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN"
+          ],
+          "seconds": 21,
+          "recipient": "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29"
+        }
+      ]
+    },
+    {
+      "name": "refused: Immich's repo with Organic Maps' F-Droid package",
+      "at": "2026-12-05T00:22:45.974Z",
+      "note": "refused",
+      "txs": [
+        {
+          "who": "funder",
+          "call": "open_bounty(\"immich-app/immich\", 31444, \"\", \"app.organicmaps\", \"\", \"2027-02-28\", 1, \"500000000000000000\")",
+          "value": "0.0000",
+          "ok": false,
+          "hash": "0xf4e209f97c5c7ba9ab08b965c7b8d9fa49c336f318e9d8fec677729e78ad9837",
+          "status": "ACCEPTED",
+          "execution": "FINISHED_WITH_ERROR",
+          "votes": [
+            "ERROR",
+            "ERROR",
+            "ERROR",
+            "ERROR",
+            "ERROR"
+          ],
+          "seconds": 31,
+          "recipient": "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29"
+        }
+      ]
+    },
+    {
+      "name": "open: Immich #31690, Android only",
+      "at": "2026-12-05T00:23:17.515Z",
+      "note": {
+        "id": "bounty_0",
+        "app": "Immich",
+        "apple_id": "",
+        "fdroid_id": "app.alextran.immich",
+        "retro": true,
+        "link": "fdroid"
+      },
+      "txs": [
+        {
+          "who": "funder",
+          "call": "open_bounty(\"immich-app/immich\", 31690, \"\", \"app.alextran.immich\", \"\", \"2027-02-28\", 1, \"500000000000000000\")",
+          "value": "0.0000",
+          "ok": true,
+          "hash": "0x8ca8977acae0b189dacee435b9d7adc0eda927aaa5a5597e0ffa8f4e1e4c5e57",
+          "status": "ACCEPTED",
+          "execution": "FINISHED_WITH_RETURN",
+          "votes": [
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN"
+          ],
+          "seconds": 30,
+          "recipient": "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29"
+        }
+      ]
+    },
+    {
+      "name": "open: Immich #32040, both stores",
+      "at": "2026-12-05T00:23:47.531Z",
+      "note": {
+        "id": "bounty_1",
+        "app": "Immich",
+        "apple_id": "1613945652",
+        "fdroid_id": "app.alextran.immich",
+        "retro": true,
+        "link": "seller_url+fdroid"
+      },
+      "txs": [
+        {
+          "who": "funder",
+          "call": "open_bounty(\"immich-app/immich\", 32040, \"1613945652\", \"app.alextran.immich\", \"\", \"2027-02-28\", 1, \"500000000000000000\")",
+          "value": "0.0000",
+          "ok": true,
+          "hash": "0x5f4fda419c6641c964c3aecc2c03a785ec26ee33019bb5ccff9e5d8511998066",
+          "status": "ACCEPTED",
+          "execution": "FINISHED_WITH_RETURN",
+          "votes": [
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN"
+          ],
+          "seconds": 29,
+          "recipient": "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29"
+        }
+      ]
+    },
+    {
+      "name": "open: Organic Maps #12661, Android only",
+      "at": "2026-12-05T00:24:18.854Z",
+      "note": {
+        "id": "bounty_2",
+        "app": "app.organicmaps",
+        "apple_id": "",
+        "fdroid_id": "app.organicmaps",
+        "retro": true,
+        "link": "fdroid"
+      },
+      "txs": [
+        {
+          "who": "funder",
+          "call": "open_bounty(\"organicmaps/organicmaps\", 12661, \"\", \"app.organicmaps\", \"\", \"2027-02-28\", 1, \"500000000000000000\")",
+          "value": "0.0000",
+          "ok": true,
+          "hash": "0xbe55339423be87166c74856b6aa4d44b40b53156e7db6b1af2b5d77a6da75d82",
+          "status": "ACCEPTED",
+          "execution": "FINISHED_WITH_RETURN",
+          "votes": [
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN"
+          ],
+          "seconds": 30,
+          "recipient": "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29"
+        }
+      ]
+    },
+    {
+      "name": "reconcile after opening",
+      "at": "2026-12-05T00:24:19.672Z",
+      "note": {
+        "label": "three bounties open",
+        "pots": "1500000000000000000",
+        "reserved": "0",
+        "held": "0",
+        "owed": "100000000000000000",
+        "expected_balance": "1600000000000000000",
+        "withdrawn": "0",
+        "balance": "1600000000000000000",
+        "ok": true
+      },
+      "txs": []
+    },
+    {
+      "name": "claim: Immich #31690",
+      "at": "2026-12-05T00:24:56.839Z",
+      "note": {
+        "id": "claim_0",
+        "verdict": "INELIGIBLE",
+        "code": "partial",
+        "state": "refused",
+        "version": "",
+        "android_version": "3.4.2",
+        "held_until": "",
+        "why": "INELIGIBLE: The change only partly does what the issue asked. PR #32213 by santoshakil (fix(mobile): stop long images squishing on android), merged 2026-10-08 17:10:41 UTC. F-Droid: 3.4.2 (3040299) built from b6b4b80df113. Model: PARTIAL, The change fixes the squishing on Android for the tested/common case by capping long images, but it is still a workaround that may fail on devices with lower GPU limits and does not fully solve the un"
+      },
+      "txs": [
+        {
+          "who": "scout",
+          "call": "claim(\"bounty_0\")",
+          "value": "0.0000",
+          "ok": true,
+          "hash": "0xb15ecee12fe6e026d78627ec4480a172a74b4e006686ea79f2d5c844467f6556",
+          "status": "ACCEPTED",
+          "execution": "FINISHED_WITH_RETURN",
+          "votes": [
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "TIMEOUT"
+          ],
+          "seconds": 36,
+          "recipient": "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29"
+        }
+      ]
+    },
+    {
+      "name": "claim: Immich #32040",
+      "at": "2026-12-05T00:25:36.561Z",
+      "note": {
+        "id": "claim_1",
+        "verdict": "SHIPPED",
+        "code": "shipped",
+        "state": "held",
+        "version": "3.4.2",
+        "android_version": "3.4.2",
+        "held_until": "2026-12-06T00:24:59",
+        "why": "SHIPPED: Closed by a change that delivers it, in every store named. PR #32159 by devyourown (fix(mobile): format year filter chip without thousands separator), merged 2026-10-08 10:33:38 UTC. In release v3.4.2. App Store: v3.4.2 since 2026-11-19. F-Droid: 3.4.2 (3040299) built from b6b4b80df113. Model: FULL, The change directly fixes the mobile year-only date range chip by preventing thousands separators in the year formatting and adds a test verifying the correct output."
+      },
+      "txs": [
+        {
+          "who": "scout",
+          "call": "claim(\"bounty_1\")",
+          "value": "0.0000",
+          "ok": true,
+          "hash": "0xe329ff6b9ddd81abc426828274714d14574ebf70a95aeb14cf1b44bbbf64ae97",
+          "status": "ACCEPTED",
+          "execution": "FINISHED_WITH_RETURN",
+          "votes": [
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "NONDET_DISAGREE",
+            "RETURN"
+          ],
+          "seconds": 38,
+          "recipient": "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29"
+        }
+      ]
+    },
+    {
+      "name": "claim: Organic Maps #12661",
+      "at": "2026-12-05T00:26:22.156Z",
+      "note": {
+        "id": "claim_2",
+        "verdict": "UNCLEAR",
+        "code": "fdroid_not_published",
+        "state": "refused",
+        "version": "",
+        "android_version": "2026.11.11-39-FDroid",
+        "held_until": "",
+        "why": "UNCLEAR: F-Droid built the change but does not offer it yet. PR #14481 by strider-dunadan ([android] Fix place page hidden over the map in fullscreen mode), merged 2026-12-01 22:25:07 UTC. F-Droid: 2026.11.11-39-FDroid (26111139) built from 5c0c5ec0a706."
+      },
+      "txs": [
+        {
+          "who": "scout",
+          "call": "claim(\"bounty_2\")",
+          "value": "0.0000",
+          "ok": true,
+          "hash": "0xa05e51feea6a0b9a8e899a884a4d16485f17b606f297c24482f7d111b69fa7ea",
+          "status": "ACCEPTED",
+          "execution": "FINISHED_WITH_RETURN",
+          "votes": [
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN"
+          ],
+          "seconds": 44,
+          "recipient": "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29"
+        }
+      ]
+    },
+    {
+      "name": "reconcile after claims",
+      "at": "2026-12-05T00:26:23.012Z",
+      "note": {
+        "label": "shipped claims reserved",
+        "pots": "1000000000000000000",
+        "reserved": "500000000000000000",
+        "held": "0",
+        "owed": "100000000000000000",
+        "expected_balance": "1600000000000000000",
+        "withdrawn": "0",
+        "balance": "1600000000000000000",
+        "ok": true
+      },
+      "txs": []
+    },
+    {
+      "name": "dispute: the reviewer stakes 10% against a shipped claim",
+      "at": "2026-12-05T00:28:16.571Z",
+      "note": {
+        "claim": "claim_1",
+        "result": "SHIPPED",
+        "bonus": "50000000000000000"
+      },
+      "txs": [
+        {
+          "who": "reviewer",
+          "call": "dispute(\"claim_1\")",
+          "value": "0.0000",
+          "ok": true,
+          "hash": "0x3fc040eb80cb7416d8b1c6cac6b4940d90b111c77f14c4781f896d2b8e60c2f9",
+          "status": "ACCEPTED",
+          "execution": "FINISHED_WITH_RETURN",
+          "votes": [
+            "NONDET_DISAGREE",
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN"
+          ],
+          "seconds": 47,
+          "recipient": "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29"
+        }
+      ]
+    },
+    {
+      "name": "refused: confirming before the survival day is over",
+      "at": "2026-12-05T00:28:47.691Z",
+      "note": "refused",
+      "txs": [
+        {
+          "who": "scout",
+          "call": "confirm(\"claim_1\")",
+          "value": "0.0000",
+          "ok": false,
+          "hash": "0x5fe8af0e57d9c8c60d6ab240c79515239ef9087a16e74bddeec1640af0c74c43",
+          "status": "ACCEPTED",
+          "execution": "FINISHED_WITH_ERROR",
+          "votes": [
+            "ERROR",
+            "ERROR",
+            "ERROR",
+            "ERROR",
+            "ERROR"
+          ],
+          "seconds": 31,
+          "recipient": "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29"
+        }
+      ]
+    },
+    {
+      "name": "reconcile after the dispute",
+      "at": "2026-12-05T00:28:48.770Z",
+      "note": {
+        "label": "after the dispute",
+        "pots": "1000000000000000000",
+        "reserved": "550000000000000000",
+        "held": "0",
+        "owed": "100000000000000000",
+        "expected_balance": "1650000000000000000",
+        "withdrawn": "0",
+        "balance": "1650000000000000000",
+        "ok": true
+      },
+      "txs": []
+    }
+  ],
+  "reconciliations": [
+    {
+      "label": "three bounties open",
+      "pots": "1500000000000000000",
+      "reserved": "0",
+      "held": "0",
+      "owed": "100000000000000000",
+      "expected_balance": "1600000000000000000",
+      "withdrawn": "0",
+      "balance": "1600000000000000000",
+      "ok": true
+    },
+    {
+      "label": "shipped claims reserved",
+      "pots": "1000000000000000000",
+      "reserved": "500000000000000000",
+      "held": "0",
+      "owed": "100000000000000000",
+      "expected_balance": "1600000000000000000",
+      "withdrawn": "0",
+      "balance": "1600000000000000000",
+      "ok": true
+    },
+    {
+      "label": "after the dispute",
+      "pots": "1000000000000000000",
+      "reserved": "550000000000000000",
+      "held": "0",
+      "owed": "100000000000000000",
+      "expected_balance": "1650000000000000000",
+      "withdrawn": "0",
+      "balance": "1650000000000000000",
+      "ok": true
+    }
+  ],
+  "bounties": {
+    "bounty_0": {
+      "app": "Immich",
+      "apple_id": "",
+      "backers_json": "[[\"0x8a52cd7ee73ea27bfa45bd908607860a24e661f8\", \"500000000000000000\"]]",
+      "claim_id": "",
+      "deadline": "2027-02-28",
+      "fdroid_id": "app.alextran.immich",
+      "history_json": "[{\"amount\": \"500000000000000000\", \"at\": \"2026-12-05T00:22:48\", \"event\": \"opened\", \"link\": \"fdroid\", \"retro\": true}, {\"at\": \"2026-12-05T00:24:21\", \"claim\": \"claim_0\", \"code\": \"partial\", \"event\": \"claimed\", \"verdict\": \"INELIGIBLE\"}]",
+      "id": "bounty_0",
+      "issue": 31690,
+      "opened_at": "2026-12-05T00:22:48",
+      "opener": "0x8a52cd7ee73ea27bfa45bd908607860a24e661f8",
+      "paid_total": 0,
+      "pot": "500000000000000000",
+      "prefix": "",
+      "repo": "immich-app/immich",
+      "reserved": 0,
+      "retro": true,
+      "returned_total": 0,
+      "state": "open",
+      "survival_days": 1,
+      "title": "Long images are squished when originals are loaded"
+    },
+    "bounty_1": {
+      "app": "Immich",
+      "apple_id": "1613945652",
+      "backers_json": "[[\"0x8a52cd7ee73ea27bfa45bd908607860a24e661f8\", \"500000000000000000\"]]",
+      "claim_id": "claim_1",
+      "deadline": "2027-02-28",
+      "fdroid_id": "app.alextran.immich",
+      "history_json": "[{\"amount\": \"500000000000000000\", \"at\": \"2026-12-05T00:23:19\", \"event\": \"opened\", \"link\": \"seller_url+fdroid\", \"retro\": true}, {\"at\": \"2026-12-05T00:24:59\", \"claim\": \"claim_1\", \"code\": \"shipped\", \"event\": \"claimed\", \"verdict\": \"SHIPPED\"}, {\"at\": \"2026-12-05T00:27:30\", \"claim\": \"claim_1\", \"event\": \"dispute_dismissed\"}]",
+      "id": "bounty_1",
+      "issue": 32040,
+      "opened_at": "2026-12-05T00:23:19",
+      "opener": "0x8a52cd7ee73ea27bfa45bd908607860a24e661f8",
+      "paid_total": 0,
+      "pot": 0,
+      "prefix": "",
+      "repo": "immich-app/immich",
+      "reserved": "550000000000000000",
+      "retro": true,
+      "returned_total": 0,
+      "state": "held",
+      "survival_days": 1,
+      "title": "[mobile] Year-only date range is formatted like a number"
+    },
+    "bounty_2": {
+      "app": "app.organicmaps",
+      "apple_id": "",
+      "backers_json": "[[\"0x8a52cd7ee73ea27bfa45bd908607860a24e661f8\", \"500000000000000000\"]]",
+      "claim_id": "",
+      "deadline": "2027-02-28",
+      "fdroid_id": "app.organicmaps",
+      "history_json": "[{\"amount\": \"500000000000000000\", \"at\": \"2026-12-05T00:23:49\", \"event\": \"opened\", \"link\": \"fdroid\", \"retro\": true}, {\"at\": \"2026-12-05T00:25:38\", \"claim\": \"claim_2\", \"code\": \"fdroid_not_published\", \"event\": \"claimed\", \"verdict\": \"UNCLEAR\"}]",
+      "id": "bounty_2",
+      "issue": 12661,
+      "opened_at": "2026-12-05T00:23:49",
+      "opener": "0x8a52cd7ee73ea27bfa45bd908607860a24e661f8",
+      "paid_total": 0,
+      "pot": "500000000000000000",
+      "prefix": "",
+      "repo": "organicmaps/organicmaps",
+      "reserved": 0,
+      "retro": true,
+      "returned_total": 0,
+      "state": "open",
+      "survival_days": 1,
+      "title": "[android] Place page view is incorrectly clipped"
+    }
+  },
+  "claims": {
+    "claim_0": {
+      "amount": 0,
+      "android_code": 3040299,
+      "android_version": "3.4.2",
+      "author": "santoshakil",
+      "author_wallet": "",
+      "bonus": 0,
+      "bounty_id": "bounty_0",
+      "claimer": "0x1cff3f6f0e1aea4665d1e133372171637e6f0fc2",
+      "code": "partial",
+      "confirm_json": "",
+      "dispute_json": "",
+      "disputed_by": "",
+      "held_until": "",
+      "id": "claim_0",
+      "reading_json": "{\"code\": \"partial\", \"facts\": {\"android\": {\"code\": 3040299, \"commit\": \"b6b4b80df113656bfa4872cab31c7319e89438a9\", \"version\": \"3.4.2\"}, \"change\": {\"author\": \"santoshakil\", \"kind\": \"pr\", \"merged_at\": \"2026-10-08T17:10:41\", \"number\": 32213, \"sha\": \"135aba5d820dac6d74d0a2240f6cac9c21601a79\", \"title\": \"fix(mobile): stop long images squishing on android\"}, \"closed_at\": \"2026-10-08T17:10:43\", \"issue_state\": \"closed\", \"reason\": \"completed\", \"title\": \"Long images are squished when originals are loaded\"}, \"judged\": {\"delivers\": \"PARTIAL\", \"reason\": \"The change fixes the squishing on Android for the tested/common case by capping long images, but it is still a workaround that may fail on devices with lower GPU limits and does not fully solve the underlying issue across all devices.\"}, \"packet_sha256\": \"d777d159db1b9d96c48c551bb06b53ae9ea580c793f288b154a8e4da8d1a794a\", \"read_at\": \"2026-12-05T00:24:21\", \"state\": \"ok\", \"verdict\": \"INELIGIBLE\"}",
+      "state": "refused",
+      "submitted_at": "2026-12-05T00:24:21",
+      "verdict": "INELIGIBLE",
+      "version": "",
+      "why": "INELIGIBLE: The change only partly does what the issue asked. PR #32213 by santoshakil (fix(mobile): stop long images squishing on android), merged 2026-10-08 17:10:41 UTC. F-Droid: 3.4.2 (3040299) built from b6b4b80df113. Model: PARTIAL, The change fixes the squishing on Android for the tested/common case by capping long images, but it is still a workaround that may fail on devices with lower GPU limits and does not fully solve the un"
+    },
+    "claim_1": {
+      "amount": "500000000000000000",
+      "android_code": 3040299,
+      "android_version": "3.4.2",
+      "author": "devyourown",
+      "author_wallet": "",
+      "bonus": "50000000000000000",
+      "bounty_id": "bounty_1",
+      "claimer": "0x1cff3f6f0e1aea4665d1e133372171637e6f0fc2",
+      "code": "shipped",
+      "confirm_json": "",
+      "dispute_json": "{\"code\": \"shipped\", \"facts\": {\"android\": {\"code\": 3040299, \"commit\": \"b6b4b80df113656bfa4872cab31c7319e89438a9\", \"version\": \"3.4.2\"}, \"app\": {\"released\": \"2026-11-19T05:29:28\", \"version\": \"v3.4.2\"}, \"change\": {\"author\": \"devyourown\", \"kind\": \"pr\", \"merged_at\": \"2026-10-08T10:33:38\", \"number\": 32159, \"sha\": \"02481deb145416ed1600bf2928c3562577a39600\", \"title\": \"fix(mobile): format year filter chip without thousands separator\"}, \"closed_at\": \"2026-10-08T10:33:40\", \"issue_state\": \"closed\", \"reason\": \"completed\", \"release\": {\"published\": \"2026-11-18T20:14:51\", \"tag\": \"v3.4.2\", \"version\": \"3.4.2\"}, \"title\": \"[mobile] Year-only date range is formatted like a number\"}, \"judged\": {\"delivers\": \"FULL\", \"reason\": \"The change prevents thousands separator formatting on the year filter chip, exactly addressing the reported bug.\"}, \"read_at\": \"2026-12-05T00:27:30\", \"state\": \"ok\", \"verdict\": \"SHIPPED\"}",
+      "disputed_by": "0x463dc91ce7ffddade35866d89e0a4eba410f62d6",
+      "held_until": "2026-12-06T00:24:59",
+      "id": "claim_1",
+      "reading_json": "{\"code\": \"shipped\", \"facts\": {\"android\": {\"code\": 3040299, \"commit\": \"b6b4b80df113656bfa4872cab31c7319e89438a9\", \"version\": \"3.4.2\"}, \"app\": {\"released\": \"2026-11-19T05:29:28\", \"version\": \"v3.4.2\"}, \"change\": {\"author\": \"devyourown\", \"kind\": \"pr\", \"merged_at\": \"2026-10-08T10:33:38\", \"number\": 32159, \"sha\": \"02481deb145416ed1600bf2928c3562577a39600\", \"title\": \"fix(mobile): format year filter chip without thousands separator\"}, \"closed_at\": \"2026-10-08T10:33:40\", \"issue_state\": \"closed\", \"reason\": \"completed\", \"release\": {\"published\": \"2026-11-18T20:14:51\", \"tag\": \"v3.4.2\", \"version\": \"3.4.2\"}, \"title\": \"[mobile] Year-only date range is formatted like a number\"}, \"judged\": {\"delivers\": \"FULL\", \"reason\": \"The change directly fixes the mobile year-only date range chip by preventing thousands separators in the year formatting and adds a test verifying the correct output.\"}, \"packet_sha256\": \"517bbf1dc7b80ccf37bf3dc412db5929b0b10d9be4d1d639b65b98ef3a78af1f\", \"read_at\": \"2026-12-05T00:24:59\", \"state\": \"ok\", \"verdict\": \"SHIPPED\"}",
+      "state": "held",
+      "submitted_at": "2026-12-05T00:24:59",
+      "verdict": "SHIPPED",
+      "version": "3.4.2",
+      "why": "SHIPPED: Closed by a change that delivers it, in every store named. PR #32159 by devyourown (fix(mobile): format year filter chip without thousands separator), merged 2026-10-08 10:33:38 UTC. In release v3.4.2. App Store: v3.4.2 since 2026-11-19. F-Droid: 3.4.2 (3040299) built from b6b4b80df113. Model: FULL, The change directly fixes the mobile year-only date range chip by preventing thousands separators in the year formatting and adds a test verifying the correct output."
+    },
+    "claim_2": {
+      "amount": 0,
+      "android_code": 26111139,
+      "android_version": "2026.11.11-39-FDroid",
+      "author": "strider-dunadan",
+      "author_wallet": "",
+      "bonus": 0,
+      "bounty_id": "bounty_2",
+      "claimer": "0x1cff3f6f0e1aea4665d1e133372171637e6f0fc2",
+      "code": "fdroid_not_published",
+      "confirm_json": "",
+      "dispute_json": "",
+      "disputed_by": "",
+      "held_until": "",
+      "id": "claim_2",
+      "reading_json": "{\"code\": \"fdroid_not_published\", \"facts\": {\"android\": {\"code\": 26111139, \"commit\": \"5c0c5ec0a706b9bea17b4d5b0b40e7b60f916a13\", \"version\": \"2026.11.11-39-FDroid\"}, \"change\": {\"author\": \"strider-dunadan\", \"kind\": \"pr\", \"merged_at\": \"2026-12-01T22:25:07\", \"number\": 14481, \"sha\": \"5c92892b537bf87d9d066000c2702c33397e5680\", \"title\": \"[android] Fix place page hidden over the map in fullscreen mode\"}, \"closed_at\": \"2026-12-01T22:25:09\", \"issue_state\": \"closed\", \"reason\": \"completed\", \"title\": \"[android] Place page view is incorrectly clipped\"}, \"packet_sha256\": \"b9a73d026c1e5eebeb9923d6af7f550490797422b78e53d3ba805a814d078320\", \"read_at\": \"2026-12-05T00:25:38\", \"state\": \"ok\", \"verdict\": \"UNCLEAR\"}",
+      "state": "refused",
+      "submitted_at": "2026-12-05T00:25:38",
+      "verdict": "UNCLEAR",
+      "version": "",
+      "why": "UNCLEAR: F-Droid built the change but does not offer it yet. PR #14481 by strider-dunadan ([android] Fix place page hidden over the map in fullscreen mode), merged 2026-12-01 22:25:07 UTC. F-Droid: 2026.11.11-39-FDroid (26111139) built from 5c0c5ec0a706."
+    }
+  },
+  "totals": {
+    "pots": "1000000000000000000",
+    "reserved": "550000000000000000",
+    "held": "0",
+    "owed": "100000000000000000",
+    "expected_balance": "1650000000000000000",
+    "withdrawn": "0"
+  }
+}

@@ -1,6 +1,6 @@
 /**
- * ShipBounty runs on GenLayer Studio. Its source carries the Bradbury header switch, so a Bradbury deployment can be added
- * with NEXT_PUBLIC_BRADBURY_CONTRACT; until then the app is Studio only. NEXT_PUBLIC_STUDIO_CONTRACT overrides the address.
+ * ShipBounty runs on GenLayer Studio and on Bradbury testnet (Phase 3, GenVM v0.4). NEXT_PUBLIC_STUDIO_CONTRACT and
+ * NEXT_PUBLIC_BRADBURY_CONTRACT override the addresses.
  */
 
 export type NetworkId = "bradbury" | "studio";
@@ -30,9 +30,9 @@ export const NETWORKS: Record<NetworkId, Network> = {
     chainId: 4221,
     chainName: "GenLayer Bradbury Testnet",
     rpc: "https://rpc.testnet-chain.genlayer.com",
-    readRpc: "https://rpc-bradbury.genlayer.com",
-    explorer: "https://explorer-bradbury.genlayer.com",
-    contract: process.env.NEXT_PUBLIC_BRADBURY_CONTRACT || "",
+    readRpc: "https://rpc.bradbury.genlayer.com",
+    explorer: "https://scan.bradbury.genlayer.com",
+    contract: process.env.NEXT_PUBLIC_BRADBURY_CONTRACT || "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29",
     faucet: "https://testnet-faucet.genlayer.foundation",
     rateLimited: false,
   },
@@ -45,7 +45,7 @@ export const NETWORKS: Record<NetworkId, Network> = {
     rpc: "https://studio.genlayer.com/api",
     readRpc: "https://studio.genlayer.com/api",
     explorer: "https://explorer-studio.genlayer.com",
-    contract: process.env.NEXT_PUBLIC_STUDIO_CONTRACT || "0xBA2344C91B9dd284a82Ae692f11BfDB0756552f8",
+    contract: process.env.NEXT_PUBLIC_STUDIO_CONTRACT || "0x7B327c09C4A75D0ca9a3a891AB26c2C6c99BaAF0",
     faucet: "",
     rateLimited: true,
   },

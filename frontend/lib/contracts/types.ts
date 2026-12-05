@@ -12,6 +12,7 @@ export interface Bounty {
   issue: Num;
   title: string;
   apple_id: string;
+  fdroid_id: string;
   app: string;
   prefix: string;
   retro: boolean;
@@ -42,6 +43,8 @@ export interface Claim {
   author: string;
   author_wallet: string;
   version: string;
+  android_version: string;
+  android_code: Num;
   reading_json: string;
   confirm_json: string;
   disputed_by: string;
@@ -58,6 +61,7 @@ export interface Reading {
     change?: { kind: "pr" | "commit"; number: number; sha: string; title: string; author: string; merged_at: string };
     release?: { tag?: string; published?: string; version?: string };
     app?: { version: string; released: string };
+    android?: { version: string; code: number; commit: string };
   };
   judged?: { delivers: "FULL" | "PARTIAL" | "NO"; reason: string };
   verdict?: Verdict;
@@ -68,8 +72,10 @@ export interface Reading {
 
 export interface Recheck {
   still_closed: boolean;
-  in_store: boolean;
-  app_version: string;
+  in_store?: boolean;
+  app_version?: string;
+  on_fdroid?: boolean;
+  fdroid_version?: string;
   wallet: string;
   same: boolean;
   read_at?: string;
@@ -86,6 +92,8 @@ export interface IssuePreview {
   app: { id: string; name: string; version: string; released: string; how: string } | null;
   change: { kind: "pr" | "commit"; number: number; sha: string; title: string; author: string; merged_at: string; url: string } | null;
   release: { tag: string; published: string } | null;
+  /** The F-Droid package asked about: the version F-Droid offers, the commit it is built from, and whether that has the change. */
+  android: { package: string; name: string; source: string; linked: boolean; version: string; code: number; commit: string; contains: boolean; waiting: boolean } | null;
   shipped: boolean;
   wallet: string;
   note: string;
@@ -135,6 +143,9 @@ export const backersOf = (b: Bounty) => parseJson<[string, string][]>(b.backers_
 export const readingOf = (c: Claim) => parseJson<Reading>(c.reading_json, {});
 export const issueUrl = (b: Bounty) => `https://github.com/${b.repo}/issues/${String(b.issue)}`;
 export const appUrl = (id: string) => `https://apps.apple.com/app/id${id}`;
+export const fdroidUrl = (pkg: string) => `https://f-droid.org/packages/${pkg}/`;
+/** The stores a bounty names, as words. */
+export const storesOf = (b: Bounty) => [b.apple_id ? "App Store" : "", b.fdroid_id ? "F-Droid" : ""].filter(Boolean).join(" and ");
 export const changeUrl = (repo: string, ch: { kind: string; number: number; sha: string }) =>
   ch.kind === "pr" ? `https://github.com/${repo}/pull/${ch.number}` : `https://github.com/${repo}/commit/${ch.sha}`;
 
@@ -145,17 +156,17 @@ export const VERDICT_STYLE: Record<Verdict, { label: string; cls: string }> = {
 };
 
 export const STATE_TEXT: Record<ClaimState, string> = {
-  held: "The pot is reserved until the shipping App Store version has been out the survival period",
+  held: "The pot is reserved until the shipping version has been out the survival period",
   paid: "Paid to the GenLayer wallet in the author's GitHub bio",
   awaiting_wallet: "Confirmed: the payment waits for the author to add a GenLayer wallet to their GitHub bio",
-  reverted: "At confirmation the issue was reopened or the App Store no longer had the release: the GEN went back to the bounty",
+  reverted: "At confirmation the issue was reopened or a store no longer offered the version: the GEN went back to the bounty",
   disputed: "Disputed and upheld: the disputer got the stake back plus 10%, the rest went back to the bounty",
   returned: "Never collected: the payment went back to the backers",
   refused: "Nothing reserved; the bounty can be claimed again later",
 };
 
 export const CODE_LABEL: Record<string, string> = {
-  shipped: "fix merged, released and live in the App Store",
+  shipped: "fix merged and in the version every named store offers",
   not_closed: "issue still open",
   not_completed: "closed as not planned or duplicate",
   no_change: "no commit or merged PR closed it",
@@ -163,6 +174,9 @@ export const CODE_LABEL: Record<string, string> = {
   before_bounty: "merged before the bounty opened",
   not_released: "no published release contains it yet",
   not_in_app_store: "the App Store does not have that release yet",
+  not_on_fdroid: "no F-Droid build contains it yet",
+  fdroid_not_published: "F-Droid built it but does not offer it yet",
+  no_fdroid_build: "F-Droid names no source commit for its version",
   not_delivered: "the change does not do what the issue asked",
   partial: "the change only partly does what the issue asked",
 };

@@ -1,32 +1,35 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink, GitPullRequest, Loader2, Search, Smartphone, Tag } from "lucide-react";
-import { appUrl, type Bounty, type IssuePreview } from "@/lib/contracts/types";
+import { Bot, ExternalLink, GitPullRequest, Loader2, Search, Smartphone, Tag } from "lucide-react";
+import { appUrl, fdroidUrl, type Bounty, type IssuePreview } from "@/lib/contracts/types";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 
 const EXAMPLES = [
-  { label: "Ice Cubes #2512", q: "https://github.com/Dimillian/IceCubesApp/issues/2512" },
-  { label: "Mastodon #511", q: "https://github.com/mastodon/mastodon-ios/issues/511" },
-  { label: "Ice Cubes #2551 (open)", q: "https://github.com/Dimillian/IceCubesApp/issues/2551" },
+  { label: "Ice Cubes #2512", q: "https://github.com/Dimillian/IceCubesApp/issues/2512", fdroid: "" },
+  { label: "Immich #32040 (iOS + Android)", q: "https://github.com/immich-app/immich/issues/32040", fdroid: "app.alextran.immich", apple: "1613945652" },
+  { label: "Organic Maps #12661 (Android)", q: "https://github.com/organicmaps/organicmaps/issues/12661", fdroid: "app.organicmaps" },
+  { label: "Mastodon #511", q: "https://github.com/mastodon/mastodon-ios/issues/511", fdroid: "" },
+  { label: "Ice Cubes #2551 (open)", q: "https://github.com/Dimillian/IceCubesApp/issues/2551", fdroid: "" },
 ];
 
-export type OpenPrefill = { repo: string; issue: number; appleId: string };
+export type OpenPrefill = { repo: string; issue: number; appleId: string; fdroidId?: string };
 
-/** Look at an issue before paying for a transaction: the fix, its release, the App Store version, the author's wallet. */
+/** Look at an issue before paying for a transaction: the fix, its release, the App Store version, the F-Droid build, the author's wallet. */
 export function IssueCheck({ bounties, onOpen, onBack }: { bounties: Bounty[]; onOpen: (p: OpenPrefill) => void; onBack: (b: Bounty) => void }) {
   const [q, setQ] = useState(EXAMPLES[0].q);
+  const [pkg, setPkg] = useState(EXAMPLES[0].fdroid);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
   const [it, setIt] = useState<IssuePreview | null>(null);
 
-  const look = async (query = q) => {
+  const look = async (query = q, fdroid = pkg, apple = "") => {
     setLoading(true);
     setErr("");
     setIt(null);
     try {
-      const res = await fetch(`/api/issue?${new URLSearchParams({ q: query.trim() })}`);
+      const res = await fetch(`/api/issue?${new URLSearchParams({ q: query.trim(), ...(fdroid.trim() ? { fdroid: fdroid.trim() } : {}), ...(apple ? { apple } : {}) })}`);
       const body = await res.json();
       if (!res.ok) throw new Error(body?.error || `HTTP ${res.status}`);
       setIt(body);
@@ -65,7 +68,8 @@ export function IssueCheck({ bounties, onOpen, onBack }: { bounties: Bounty[]; o
             className="rounded-full border border-border bg-white px-3 py-1 text-xs hover:bg-muted"
             onClick={() => {
               setQ(x.q);
-              look(x.q);
+              setPkg(x.fdroid);
+              look(x.q, x.fdroid, "apple" in x ? String(x.apple) : "");
             }}
           >
             {x.label}
@@ -74,6 +78,7 @@ export function IssueCheck({ bounties, onOpen, onBack }: { bounties: Bounty[]; o
       </div>
       <div className="flex gap-2">
         <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="github.com/owner/repo/issues/123" aria-label="GitHub issue" />
+        <Input className="w-56" value={pkg} onChange={(e) => setPkg(e.target.value)} placeholder="F-Droid package (optional)" aria-label="F-Droid package" />
         <Button onClick={() => look()} disabled={loading} variant="outline">
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />} Read
         </Button>
@@ -115,6 +120,18 @@ export function IssueCheck({ bounties, onOpen, onBack }: { bounties: Bounty[]; o
               ),
               Smartphone
             )}
+            {it.android &&
+              step(
+                it.android.linked && it.change ? it.android.contains : it.android.linked ? null : false,
+                "F-Droid",
+                <a href={fdroidUrl(it.android.package)} target="_blank" rel="noopener noreferrer" className="underline">
+                  {it.android.name} {it.android.version || "(nothing published)"}
+                  {it.android.commit ? ` built from ${it.android.commit.slice(0, 12)}` : ""}
+                  {it.android.linked ? " · F-Droid builds it from this repo" : ` · F-Droid builds it from ${it.android.source || "a source outside GitHub"}`}
+                  {it.android.waiting ? " · a newer build with the change is not offered yet" : ""}
+                </a>,
+                Bot
+              )}
           </ol>
           <p className="text-xs rounded-lg bg-muted/70 p-2">
             {it.note}
@@ -125,8 +142,11 @@ export function IssueCheck({ bounties, onOpen, onBack }: { bounties: Bounty[]; o
               Back {existing.id}
             </Button>
           ) : (
-            it.app?.how && (
-              <Button size="sm" onClick={() => onOpen({ repo: it.repo, issue: it.number, appleId: it.app!.id })}>
+            (it.app?.how || it.android?.linked) && (
+              <Button
+                size="sm"
+                onClick={() => onOpen({ repo: it.repo, issue: it.number, appleId: it.app?.how ? it.app.id : "", fdroidId: it.android?.linked ? it.android.package : "" })}
+              >
                 Open a bounty on this issue
               </Button>
             )

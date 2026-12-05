@@ -1,12 +1,17 @@
 # { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
-"""ShipBounty: bounties on GitHub issues of open-source iOS apps, paid when the fix ships in the App Store.
+"""ShipBounty: bounties on GitHub issues of open-source mobile apps, paid when the fix ships to users: in the App Store
+(iOS), on F-Droid (Android), or on both.
 
 Backers put GEN on an issue. When it is closed, anyone claims. Every validator reads GitHub (the issue, closed as
-completed; the commit or merged pull request that closed it; the published release the App Store's version corresponds to, which must contain that change)
-and Apple's public App Store lookup (the app's current version must be that release or newer, so users actually have
-it), and the model reads the change against the issue (does it deliver what was asked?). A shipped claim is paid,
-after a survival period and a stake-backed dispute window, to the GenLayer wallet the change's author declares in
-their GitHub bio. "Merged" is not "shipped": a fix that never reaches the App Store does not pay.
+completed; the commit or merged pull request that closed it) and then each store the bounty names:
+- iOS: Apple's public App Store lookup and the published GitHub release that version corresponds to, which must contain
+  the change (and the App Store build must be released after it was merged);
+- Android: F-Droid, which builds every version it publishes from a commit its public metadata names. The version
+  F-Droid offers users must be built from a commit that contains the change (GitHub compares the two), so "shipped"
+  is checked against the exact source of the APK, not a version number.
+The model reads the change against the issue (does it deliver what was asked?). A shipped claim is paid, after a
+survival period and a stake-backed dispute window, to the GenLayer wallet the change's author declares in their GitHub
+bio. "Merged" is not "shipped": a fix that never reaches the stores does not pay.
 """
 
 import hashlib
@@ -81,8 +86,13 @@ _RAWGH = "https://raw.githubusercontent.com"
 _HISTORY_LIMIT = 16
 _GH = "https://api.github.com"
 _APPLE = "https://itunes.apple.com/lookup"
+_FDROID_API = "https://f-droid.org/api/v1/packages"
+_FDROID_META = "https://gitlab.com/fdroid/fdroiddata/-/raw/master/metadata"
 _HEADERS = {"accept": "application/vnd.github+json", "user-agent": "ShipBounty/1.0 (GenLayer; github.com/bars26/genlayer-shipbounty)"}
 _RAW = {"accept": "application/vnd.github.raw", "user-agent": "ShipBounty/1.0 (GenLayer; github.com/bars26/genlayer-shipbounty)"}
+_UA = {"user-agent": "ShipBounty/2.0 (GenLayer; github.com/bars26/genlayer-shipbounty)"}
+_PACKAGE_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$")
+_REF_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/+-]{0,99}$")
 _WALLET_RE = re.compile(r"genlayer[^0-9a-zA-Z]{0,24}(?:wallet|address)?[^0-9a-zA-Z]{0,8}(0x[0-9a-fA-F]{40})", re.I)
 _CLOSES = r"(?i)\b(close[sd]?|fix(e[sd])?|resolve[sd]?)\b[: ]+(?:[\w.-]+/[\w.-]+)?#{n}\b"
 
@@ -195,34 +205,142 @@ def _host(url: str) -> str:
     return m.group(1) if m else ""
 
 
-def repo_app_link(repo: str, apple_id: str) -> dict:
-    """Does the repository name this App Store app as its own? Its README or homepage links the app's id
-    (apps.apple.com/…/id123…), or the app's seller website is the repository's homepage."""
+def repo_app_link(repo: str, apple_id: str, fdroid_id: str) -> dict:
+    """Are the stores' apps this repository's? iOS: its README or homepage links the App Store app's id
+    (apps.apple.com/…/id123…), or the app's seller website is the repository's homepage. Android: F-Droid's metadata
+    builds the package from this repository."""
     rs, r = _get(f"{_GH}/repos/{repo}")
     if rs != "ok":
         return {"state": rs, "what": "repo"}
     if r.get("archived"):
         return {"state": "ok", "linked": False, "why": "archived"}
+    out = {"state": "ok", "linked": True, "how": "", "app": "", "repo": str(r.get("full_name") or repo)}
     homepage = str(r.get("homepage") or "")
-    ast, app = apple_app(apple_id)
-    if ast != "ok":
-        return {"state": ast, "what": "apple"}
-    idref = re.compile(rf"(apps|itunes)\.apple\.com/[^\s)\"']*id{apple_id}(?!\d)", re.I)
-    how = ""
-    if idref.search(homepage):
-        how = "homepage"
-    else:
-        # The README from raw.githubusercontent.com (outside the API's 60-requests-an-hour limit), else from the API.
-        ds, readme = _get(f"{_RAWGH}/{repo}/HEAD/README.md", headers={"user-agent": _HEADERS["user-agent"]}, raw=True)
-        if ds == "none":
-            ds, readme = _get(f"{_GH}/repos/{repo}/readme", headers=_RAW, raw=True)
-        if ds == "error":
-            return {"state": "error", "what": "readme"}
-        if ds == "ok" and idref.search(readme or ""):
-            how = "readme"
-        elif _host(homepage) and _host(homepage) == _host(app["seller"]):
-            how = "seller_url"
-    return {"state": "ok", "linked": bool(how), "how": how, "app": app["name"], "repo": str(r.get("full_name") or repo)}
+    if apple_id:
+        ast, app = apple_app(apple_id)
+        if ast != "ok":
+            return {"state": ast, "what": "apple"}
+        idref = re.compile(rf"(apps|itunes)\.apple\.com/[^\s)\"']*id{apple_id}(?!\d)", re.I)
+        how = ""
+        if idref.search(homepage):
+            how = "homepage"
+        else:
+            # The README from raw.githubusercontent.com (outside the API's 60-requests-an-hour limit), else from the API.
+            ds, readme = _get(f"{_RAWGH}/{repo}/HEAD/README.md", headers=_UA, raw=True)
+            if ds == "none":
+                ds, readme = _get(f"{_GH}/repos/{repo}/readme", headers=_RAW, raw=True)
+            if ds == "error":
+                return {"state": "error", "what": "readme"}
+            if ds == "ok" and idref.search(readme or ""):
+                how = "readme"
+            elif _host(homepage) and _host(homepage) == _host(app["seller"]):
+                how = "seller_url"
+        out.update(linked=bool(how), how=how, app=app["name"])
+        if not how:
+            out["why"] = "apple"
+            return out
+    if fdroid_id:
+        fl = fdroid_link(out["repo"], fdroid_id)
+        if fl["state"] != "ok":
+            return fl
+        out.update(linked=fl["linked"], how=(out["how"] + "+" if out["how"] else "") + "fdroid", app=out["app"] or fl["name"],
+                   fdroid=fl["source"])
+        if not fl["linked"]:
+            out["why"] = "fdroid"
+    return out
+
+
+def _value(raw: str) -> str:
+    v = (raw or "").strip()
+    if len(v) >= 2 and v[0] == v[-1] and v[0] in "'\"":
+        v = v[1:-1]
+    return v.strip()
+
+
+def fdroid_meta(text: str) -> dict:
+    """What F-Droid's public metadata (fdroiddata/metadata/<package>.yml) says: the GitHub repository it builds from
+    (owner/name from `Repo:`, else `SourceCode:`; "" if not GitHub), the app's name and every build: its versionName,
+    versionCode and the commit (a sha or a tag) it is built from."""
+    text = (text or "").replace("\r\n", "\n")
+    repo = ""
+    for key in ("Repo", "SourceCode"):
+        m = re.search(rf"^{key}:[ \t]*(.+)$", text, re.M)
+        if m:
+            g = re.match(r"^https?://(?:www\.)?github\.com/([A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}?)(?:\.git)?/?$",
+                         _value(m.group(1)), re.I)
+            if g:
+                repo = g.group(1)
+                break
+    name = re.search(r"^(?:AutoName|Name):[ \t]*(.+)$", text, re.M)
+    builds = []
+    section = re.search(r"^Builds:[ \t]*\n((?:[ \t].*\n|[ \t]*\n)*)", text + "\n", re.M)
+    for block in re.split(r"^[ \t]*- (?=versionName:)", section.group(1) if section else "", flags=re.M)[1:]:
+        fields = {}
+        for key in ("versionName", "versionCode", "commit"):
+            m = re.search(rf"^[ \t]*{key}:[ \t]*(.+)$", block, re.M)
+            fields[key] = _value(m.group(1)) if m else ""
+        if re.match(r"^\d{1,12}$", fields["versionCode"]) and fields["commit"]:
+            builds.append({"name": fields["versionName"][:40], "code": int(fields["versionCode"]), "commit": fields["commit"][:100]})
+    return {"repo": repo, "name": _value(name.group(1))[:120] if name else "", "builds": builds}
+
+
+def fdroid_app(package: str) -> tuple:
+    """("ok", {code, name}) for the version F-Droid offers users (its suggested version, else the newest it publishes) /
+    ("none", None) if F-Droid does not publish the package / ("error", None)."""
+    st, data = _get(f"{_FDROID_API}/{package}", headers=_UA)
+    if st != "ok":
+        return st, None
+    published = [p for p in (data.get("packages") or []) if isinstance(p, dict) and re.match(r"^\d{1,12}$", str(p.get("versionCode", "")))]
+    if not published:
+        return "none", None
+    codes = [int(p["versionCode"]) for p in published]
+    code = int(data.get("suggestedVersionCode") or 0)
+    if code not in codes:
+        code = max(codes)
+    name = next(str(p.get("versionName") or "") for p in published if int(p["versionCode"]) == code)
+    return "ok", {"code": code, "name": name[:40]}
+
+
+def fdroid_link(repo: str, package: str) -> dict:
+    """Does F-Droid publish `package`, built from this GitHub repository?"""
+    st, app = fdroid_app(package)
+    if st != "ok":
+        return {"state": st, "what": "fdroid"}
+    ms, text = _get(f"{_FDROID_META}/{package}.yml", headers=_UA, raw=True)
+    if ms != "ok":
+        return {"state": ms, "what": "fdroid"}
+    meta = fdroid_meta(text)
+    return {"state": "ok", "linked": meta["repo"].lower() == repo.lower(), "source": meta["repo"], "name": meta["name"] or package}
+
+
+def android_shipped(repo: str, package: str, sha: str) -> tuple:
+    """Is the change in the APK F-Droid offers users? F-Droid builds each version from the commit its metadata names;
+    GitHub compares that commit with the change. ("ok", {build, contains, newer_contains}) / ("none", None) if F-Droid
+    no longer publishes the package / ("error", None). `newer_contains`: a newer build in the metadata (not published yet)
+    contains the change."""
+    st, app = fdroid_app(package)
+    if st != "ok":
+        return st, None
+    ms, text = _get(f"{_FDROID_META}/{package}.yml", headers=_UA, raw=True)
+    if ms != "ok":
+        return "error", None
+    builds = fdroid_meta(text)["builds"]
+    out = {"build": {}, "contains": False, "newer_contains": False}
+    build = next((b for b in reversed(builds) if b["code"] == app["code"]), None)
+    if build and _REF_RE.match(build["commit"]):
+        out["build"] = {"version": app["name"], "code": app["code"], "commit": build["commit"]}
+        c = _contains(repo, build["commit"], sha)
+        if c == "error":
+            return "error", None
+        out["contains"] = c == "yes"
+    newer = [b for b in builds if b["code"] > app["code"] and _REF_RE.match(b["commit"])]
+    if not out["contains"] and newer:
+        top = max(newer, key=lambda b: b["code"])
+        c = _contains(repo, top["commit"], sha)
+        if c == "error":
+            return "error", None
+        out["newer_contains"] = c == "yes"
+    return "ok", out
 
 
 def _change(repo: str, number: int, issue: dict) -> tuple:
@@ -340,10 +458,11 @@ Respond only with that JSON, without any prefix or suffix.
     return {"delivers": answer["delivers"], "reason": str(answer.get("reason") or "")[:300]}
 
 
-def read_claim(repo: str, number: int, apple_id: str, prefix: str, opened_at: str, retro: bool) -> dict:
-    """One validator's ruling: the issue (closed as completed), the change that closed it, the App Store's current
-    version, the published release that version corresponds to (which must contain the change), and the model's reading
-    of the change."""
+def read_claim(repo: str, number: int, apple_id: str, fdroid_id: str, prefix: str, opened_at: str, retro: bool) -> dict:
+    """One validator's ruling: the issue (closed as completed), the change that closed it, then each store the bounty
+    names (iOS: the App Store's current version and the published release it corresponds to, which must contain the
+    change; Android: the commit F-Droid built its offered version from, which must contain the change), and the
+    model's reading of the change."""
     st, issue = _get(f"{_GH}/repos/{repo}/issues/{number}")
     if st != "ok":
         return {"state": st, "what": "issue"}
@@ -371,21 +490,33 @@ def read_claim(repo: str, number: int, apple_id: str, prefix: str, opened_at: st
         return rule(INELIGIBLE, "no_author")
     if not retro and change["merged_at"] < opened_at:
         return rule(INELIGIBLE, "before_bounty")
-    ast, app = apple_app(apple_id)
-    if ast != "ok":
-        return {"state": "error", "what": "apple"}
-    facts["app"] = {"version": app["version"], "released": app["released"]}
-    live = version_of(app["version"])
-    rs, rel = _release(repo, change["sha"], change["merged_at"], prefix, live)
-    if rs != "ok":
-        return {"state": "error", "what": "releases"}
-    facts["release"] = rel["release"]
-    if not rel["contains"]:
-        return rule(UNCLEAR, "not_in_app_store" if rel["newer_contains"] else "not_released")
-    # The App Store's build must also be released after the change was merged: a tag can be created after the App
-    # Store build with the same number (the build then predates the change).
-    if app["released"] < change["merged_at"]:
-        return rule(UNCLEAR, "not_in_app_store")
+    if apple_id:
+        ast, app = apple_app(apple_id)
+        if ast != "ok":
+            return {"state": "error", "what": "apple"}
+        facts["app"] = {"version": app["version"], "released": app["released"]}
+        live = version_of(app["version"])
+        rs, rel = _release(repo, change["sha"], change["merged_at"], prefix, live)
+        if rs != "ok":
+            return {"state": "error", "what": "releases"}
+        facts["release"] = rel["release"]
+        if not rel["contains"]:
+            return rule(UNCLEAR, "not_in_app_store" if rel["newer_contains"] else "not_released")
+        # The App Store's build must also be released after the change was merged: a tag can be created after the App
+        # Store build with the same number (the build then predates the change).
+        if app["released"] < change["merged_at"]:
+            return rule(UNCLEAR, "not_in_app_store")
+    if fdroid_id:
+        fs, fd = android_shipped(repo, fdroid_id, change["sha"])
+        if fs == "error":
+            return {"state": "error", "what": "fdroid"}
+        if fs != "ok":
+            return rule(UNCLEAR, "not_on_fdroid")
+        facts["android"] = fd["build"]
+        if not fd["build"]:
+            return rule(UNCLEAR, "no_fdroid_build")
+        if not fd["contains"]:
+            return rule(UNCLEAR, "fdroid_not_published" if fd["newer_contains"] else "not_on_fdroid")
     judged = _judge(facts["title"], str(issue.get("body") or "")[:3000], change)
     out["judged"] = judged
     if judged["delivers"] != "FULL":
@@ -402,23 +533,35 @@ def author_wallet(login: str) -> tuple:
     return "ok", (found.pop() if len(found) == 1 else "")
 
 
-def recheck(repo: str, number: int, apple_id: str, version: str, author: str) -> dict:
-    """Does the shipped claim still stand? The issue is still closed and the App Store still offers that release or a
-    newer one; plus the author's wallet now. An unreadable source decides nothing ("error")."""
+def recheck(repo: str, number: int, apple_id: str, version: str, fdroid_id: str, android_code: int, author: str) -> dict:
+    """Does the shipped claim still stand? The issue is still closed, the App Store still offers that release or a newer
+    one, and F-Droid still offers that build or a newer one (for the stores the bounty names); plus the author's wallet
+    now. An unreadable source decides nothing ("error")."""
     st, issue = _get(f"{_GH}/repos/{repo}/issues/{number}")
     if st == "error":
         return {"state": "error", "what": "issue"}
-    ast, app = apple_app(apple_id)
-    if ast == "error":
-        return {"state": "error", "what": "apple"}
+    out = {"state": "ok", "still_closed": st == "ok" and issue.get("state") == "closed"}
+    same = out["still_closed"]
+    if apple_id:
+        ast, app = apple_app(apple_id)
+        if ast == "error":
+            return {"state": "error", "what": "apple"}
+        live = version_of((app or {}).get("version", ""))
+        out["in_store"] = ast == "ok" and bool(live) and bool(version_of(version)) and newer_or_same(live, version_of(version))
+        out["app_version"] = (app or {}).get("version", "")
+        same = same and out["in_store"]
+    if fdroid_id:
+        fs, fd = fdroid_app(fdroid_id)
+        if fs == "error":
+            return {"state": "error", "what": "fdroid"}
+        out["on_fdroid"] = fs == "ok" and fd["code"] >= int(android_code)
+        out["fdroid_version"] = (fd or {}).get("name", "")
+        same = same and out["on_fdroid"]
     ws, wallet = author_wallet(author)
     if ws == "error":
         return {"state": "error", "what": "author"}
-    still_closed = st == "ok" and issue.get("state") == "closed"
-    live = version_of((app or {}).get("version", ""))
-    in_store = ast == "ok" and bool(live) and newer_or_same(live, version_of(version))
-    return {"state": "ok", "still_closed": still_closed, "in_store": in_store, "app_version": (app or {}).get("version", ""),
-            "wallet": wallet, "same": still_closed and in_store}
+    out["wallet"], out["same"] = wallet, same
+    return out
 
 
 def same_reading(a: dict, b: dict) -> bool:
@@ -444,14 +587,17 @@ def _validator(read):
 
 
 CODE_TEXT = {
-    "shipped": "The issue was closed by a change that delivers it, and that change is in the release the App Store offers",
+    "shipped": "Closed by a change that delivers it, in every store named",
     "not_closed": "The issue is still open",
-    "not_completed": "The issue was closed as not planned or a duplicate, not completed",
-    "no_change": "No commit or merged pull request closed the issue",
-    "no_author": "The change has no GitHub author to pay",
-    "before_bounty": "The change was merged before the bounty was opened (a bounty on an open issue pays later work)",
-    "not_released": "No published release contains the change yet",
-    "not_in_app_store": "A release contains the change, but the App Store does not offer it yet",
+    "not_completed": "Closed as not planned or a duplicate",
+    "no_change": "No commit or merged pull request closed it",
+    "no_author": "The change has no GitHub author",
+    "before_bounty": "Merged before the bounty was opened",
+    "not_released": "No published release contains the change",
+    "not_in_app_store": "The App Store does not offer the release with the change yet",
+    "not_on_fdroid": "No F-Droid build contains the change",
+    "fdroid_not_published": "F-Droid built the change but does not offer it yet",
+    "no_fdroid_build": "F-Droid names no source commit for its version",
     "not_delivered": "The change does not do what the issue asked",
     "partial": "The change only partly does what the issue asked",
 }
@@ -465,7 +611,8 @@ class Bounty:
     repo: str
     issue: u256
     title: str
-    apple_id: str
+    apple_id: str  # "" = no iOS
+    fdroid_id: str  # F-Droid package name, "" = no Android
     app: str
     prefix: str  # release tags counted start with this ("" = any)
     retro: bool  # opened on an issue already closed: rewards work already done
@@ -497,7 +644,9 @@ class Claim:
     bonus: u256
     author: str
     author_wallet: str
-    version: str  # the release version that shipped the change
+    version: str  # the release version that shipped the change to the App Store
+    android_version: str  # the F-Droid version that shipped it
+    android_code: u256
     reading_json: str
     confirm_json: str
     disputed_by: str
@@ -630,6 +779,9 @@ class ShipBounty(_Contract):
         app = f.get("app") or {}
         if app.get("version"):
             text += f" App Store: {app['version']} since {app.get('released', '')[:10]}."
+        android = f.get("android") or {}
+        if android.get("commit"):
+            text += f" F-Droid: {android['version']} ({android['code']}) built from {android['commit'][:12]}."
         j = r.get("judged") or {}
         if j.get("reason"):
             text += f" Model: {j['delivers']}, {j['reason'][:200]}"
@@ -662,18 +814,25 @@ class ShipBounty(_Contract):
     # --- bounties ------------------------------------------------------------
 
     @gl.public.write
-    def open_bounty(self, repo: str, issue: int, apple_id: str, tag_prefix: str, deadline: str, survival_days: int,
-                    amount: int) -> str:
-        """Back a GitHub issue of an open-source iOS app, paid when the change that closes it ships in the App Store.
-        Validators check the repository names this App Store app (its README or homepage links the app's id, or the
-        app's seller website is the repo's homepage). An issue already closed makes a retroactive bounty (it rewards work
-        already done); on an open issue, only a change merged after this bounty counts. `amount` comes from the
-        opener's deposit; anyone can add with `back` until the deadline."""
+    def open_bounty(self, repo: str, issue: int, apple_id: str, fdroid_id: str, tag_prefix: str, deadline: str,
+                    survival_days: int, amount: int) -> str:
+        """Back a GitHub issue of an open-source mobile app, paid when the change that closes it ships in every store
+        named: the App Store (`apple_id`, iOS), F-Droid (`fdroid_id`, the Android package name), or both. Validators
+        check each store belongs to the repository: the repo names the App Store app (its README or homepage links the
+        app's id, or the app's seller website is the repo's homepage), and F-Droid's metadata builds the package from
+        this repo. An issue already closed makes a retroactive bounty (it rewards work already done); on an open issue,
+        only a change merged after this bounty counts. `amount` comes from the opener's deposit; anyone can add with
+        `back` until the deadline."""
         repo = self._repo(repo)
         number = self._whole("issue", issue, 1, 10**9)
         apple_id = self._text(apple_id)
-        if not re.match(r"^\d{6,12}$", apple_id):
+        if apple_id and not re.match(r"^\d{6,12}$", apple_id):
             raise _Err("apple_id must be the app's App Store id (digits)")
+        fdroid_id = self._text(fdroid_id)
+        if fdroid_id and (len(fdroid_id) > 120 or not _PACKAGE_RE.match(fdroid_id)):
+            raise _Err("fdroid_id must be the app's Android package name, like org.example.app")
+        if not apple_id and not fdroid_id:
+            raise _Err("name at least one store: apple_id (iOS) or fdroid_id (Android, F-Droid)")
         prefix = self._text(tag_prefix)
         if len(prefix) > 40 or not re.match(r"^[A-Za-z0-9._/-]*$", prefix):
             raise _Err("tag_prefix must be up to 40 letters, digits, . _ / -")
@@ -690,7 +849,7 @@ class ShipBounty(_Contract):
         self._take(opener, amt, check=True)
 
         def check() -> str:
-            link = repo_app_link(repo, apple_id)
+            link = repo_app_link(repo, apple_id, fdroid_id)
             if link["state"] == "ok":
                 st, iss = _get(f"{_GH}/repos/{repo}/issues/{number}")
                 if st != "ok" or iss.get("pull_request"):
@@ -701,15 +860,18 @@ class ShipBounty(_Contract):
         r = json.loads(gl.vm.run_nondet(check, _validator(check)))
         if r["state"] == "none":
             raise _Err({"repo": f"GitHub has no repository {repo}", "apple": f"The App Store has no app {apple_id}",
+                        "fdroid": f"F-Droid does not publish {fdroid_id}",
                         "issue": f"{repo} has no issue #{number}"}.get(r.get("what"), "Not found"))
         if r["state"] != "ok":
-            raise _Err("GitHub or the App Store could not be read right now; try again")
+            raise _Err("A source could not be read right now; try again")
         if not r["linked"]:
-            raise _Err(f"{repo} does not name App Store app {apple_id} ({r.get('app', '')}) in its README or homepage")
+            raise _Err({"archived": f"{repo} is archived",
+                        "fdroid": f"F-Droid builds {fdroid_id} from {r.get('fdroid') or 'a source outside GitHub'}, not {repo}"}.get(
+                r.get("why"), f"{repo} does not name App Store app {apple_id} ({r.get('app', '')}) in its README or homepage"))
         self._take(opener, amt)
         bounty_id = f"bounty_{int(self.bounty_count)}"
         b = Bounty(id=bounty_id, opener=opener, repo=r["repo"], issue=u256(number), title=r["issue"]["title"], apple_id=apple_id,
-                   app=r["app"], prefix=prefix, retro=r["issue"]["state"] == "closed", opened_at=now, deadline=deadline,
+                   fdroid_id=fdroid_id, app=r["app"], prefix=prefix, retro=r["issue"]["state"] == "closed", opened_at=now, deadline=deadline,
                    survival_days=u256(survival), pot=u256(0), reserved=u256(0), paid_total=u256(0), returned_total=u256(0),
                    backers_json="[]", state="open", claim_id="", history_json="[]")
         self._back(b, opener, amt)
@@ -734,41 +896,46 @@ class ShipBounty(_Contract):
 
     @gl.public.write
     def claim(self, bounty_id: str) -> str:
-        """Anyone claims a bounty once its issue is fixed and the fix is in the App Store. Validators read the issue, the
-        change that closed it, GitHub's releases and the App Store, and the model reads the change against the issue.
-        Shipped: the whole pot is reserved for the change's author until the shipping version has been out
-        `survival_days`. Returns the claim id; the ruling is stored either way, and a claim that is not shipped can be
-        made again later."""
+        """Anyone claims a bounty once its issue is fixed and the fix has reached users. Validators read the issue, the
+        change that closed it and each store the bounty names (the App Store and the GitHub release it offers; the commit
+        F-Droid built its offered version from), and the model reads the change against the issue. Shipped: the whole
+        pot is reserved for the change's author until the fix has been out `survival_days` (an Android bounty counts from
+        the claim, since F-Droid does not say when it published a version). Returns the claim id; the ruling is stored
+        either way, and a claim that is not shipped can be made again later."""
         b = self._bounty(bounty_id)
         now = self._now()
         if b.state != "open":
             raise _Err("This bounty is not open for claims")
         if now[:10] > b.deadline:
             raise _Err(f"This bounty took claims until {b.deadline}")
-        repo, number, apple_id, prefix, opened_at, retro = b.repo, int(b.issue), b.apple_id, b.prefix, b.opened_at, b.retro
+        repo, number, apple_id, fdroid_id, prefix, opened_at, retro = b.repo, int(b.issue), b.apple_id, b.fdroid_id, b.prefix, \
+            b.opened_at, b.retro
 
         def reading() -> str:
-            return json.dumps(read_claim(repo, number, apple_id, prefix, opened_at, retro), sort_keys=True)
+            return json.dumps(read_claim(repo, number, apple_id, fdroid_id, prefix, opened_at, retro), sort_keys=True)
 
         r = json.loads(gl.vm.run_nondet(reading, _validator(reading)))
         if r["state"] == "none":
             raise _Err(f"{repo} has no issue #{number}")
         if r["state"] != "ok":
-            raise _Err(f"GitHub or the App Store could not be read right now ({r.get('what', '')}); try again")
+            raise _Err(f"GitHub or a store could not be read right now ({r.get('what', '')}); try again")
         f = r["facts"]
         verdict, code = r["verdict"], r["code"]
         claim_id = f"claim_{int(self.claim_count)}"
-        ch, rel, app = f.get("change") or {}, f.get("release") or {}, f.get("app") or {}
+        ch, rel, app, android = f.get("change") or {}, f.get("release") or {}, f.get("app") or {}, f.get("android") or {}
         packet = dict(r)
         packet["read_at"] = now
         packet["packet_sha256"] = _sha256(json.dumps(r, sort_keys=True))
         c = Claim(id=claim_id, bounty_id=b.id, claimer=gl.message.sender_address, verdict=verdict, code=code,
                   why=self._why(verdict, code, r), state=HELD if verdict == SHIPPED else REFUSED, held_until="",
                   amount=u256(0), bonus=u256(0), author=ch.get("author", ""), author_wallet="", version=rel.get("version", ""),
+                  android_version=str(android.get("version", "")), android_code=u256(int(android.get("code", 0) or 0)),
                   reading_json=json.dumps(packet, sort_keys=True), confirm_json="", disputed_by="", dispute_json="", submitted_at=now)
         if verdict == SHIPPED:
             pot = int(b.pot)
-            out_since = app["released"] if app.get("released") else now
+            # Out since: the App Store build's release; F-Droid does not say when it published a version, so an Android
+            # bounty counts from this claim.
+            out_since = now if b.fdroid_id or not app.get("released") else app["released"]
             c.held_until = _iso(max(_seconds(out_since), _seconds(ch["merged_at"])) + int(b.survival_days) * _DAY)
             c.amount = u256(pot)
             b.pot = u256(0)
@@ -785,9 +952,9 @@ class ShipBounty(_Contract):
     @gl.public.write
     def confirm(self, claim_id: str) -> str:
         """Once the shipping version has been out `survival_days`, anyone confirms a shipped claim: validators check the
-        issue is still closed and the App Store still offers that release (or newer). Then the pot (and any dismissed
-        dispute's stake) is credited to the GenLayer wallet in the author's GitHub bio, or held for the author until they
-        add one. If the issue was reopened or the release is gone, the GEN goes back to the bounty."""
+        issue is still closed and every store named still offers that version or a newer one. Then the pot (and any
+        dismissed dispute's stake) is credited to the GenLayer wallet in the author's GitHub bio, or held for the author
+        until they add one. If the issue was reopened or a store pulled the version, the GEN goes back to the bounty."""
         c = self._claim(claim_id)
         if c.state != HELD:
             raise _Err("This claim is not waiting for confirmation")
@@ -795,13 +962,14 @@ class ShipBounty(_Contract):
             raise _Err(f"The claim is confirmed from {c.held_until.replace('T', ' ')} UTC")
         b = self.bounties[c.bounty_id]
         repo, number, apple_id, version, author = b.repo, int(b.issue), b.apple_id, c.version, c.author
+        fdroid_id, android_code = b.fdroid_id, int(c.android_code)
 
         def current() -> str:
-            return json.dumps(recheck(repo, number, apple_id, version, author), sort_keys=True)
+            return json.dumps(recheck(repo, number, apple_id, version, fdroid_id, android_code, author), sort_keys=True)
 
         r = json.loads(gl.vm.run_nondet(current, _validator(current)))
         if r["state"] != "ok":
-            raise _Err(f"GitHub or the App Store could not be read right now ({r.get('what', '')}); try again")
+            raise _Err(f"GitHub or a store could not be read right now ({r.get('what', '')}); try again")
         r["read_at"] = self._now()
         c.confirm_json = json.dumps(r, sort_keys=True)
         amount = int(c.amount) + int(c.bonus)
@@ -825,8 +993,8 @@ class ShipBounty(_Contract):
 
     @gl.public.write
     def dispute(self, claim_id: str) -> str:
-        """Anyone who thinks a shipped claim does not stand (the change does not do what the issue asked, or it is not in
-        the App Store) disputes it before confirmation, staking 10% of the amount; once per claim. Validators make the
+        """Anyone who thinks a shipped claim does not stand (the change does not do what the issue asked, or users do not
+        have it) disputes it before confirmation, staking 10% of the amount; once per claim. Validators make the
         whole ruling again. Upheld: the stake back plus 10% of the amount, the rest returns to the bounty. Dismissed: the
         stake is paid to the author with the bounty. Returns "UPHELD" or "DISMISSED"."""
         c = self._claim(claim_id)
@@ -838,10 +1006,11 @@ class ShipBounty(_Contract):
         stake = int(c.amount) // _STAKE_DIVISOR
         sender = gl.message.sender_address
         self._take(sender, stake, check=True)
-        repo, number, apple_id, prefix, opened_at, retro = b.repo, int(b.issue), b.apple_id, b.prefix, b.opened_at, b.retro
+        repo, number, apple_id, fdroid_id, prefix, opened_at, retro = b.repo, int(b.issue), b.apple_id, b.fdroid_id, b.prefix, \
+            b.opened_at, b.retro
 
         def again() -> str:
-            return json.dumps(read_claim(repo, number, apple_id, prefix, opened_at, retro), sort_keys=True)
+            return json.dumps(read_claim(repo, number, apple_id, fdroid_id, prefix, opened_at, retro), sort_keys=True)
 
         r = json.loads(gl.vm.run_nondet(again, _validator(again)))
         if r["state"] != "ok" or r["verdict"] == UNCLEAR:
@@ -949,12 +1118,6 @@ class ShipBounty(_Contract):
     @gl.public.view
     def bounty_for(self, repo: str, issue: int) -> str:
         return self.by_issue.get(f"{self._repo(repo).lower()}#{int(issue)}", "")
-
-    @gl.public.view
-    def check_versions(self, tag: str, app_version: str) -> str:
-        """How ShipBounty reads versions: the tag's and the App Store's, and whether the App Store has the tag."""
-        t, a = version_of(tag), version_of(app_version)
-        return json.dumps({"tag": t, "app": a, "shipped": bool(t and a and newer_or_same(a, t))})
 
     @gl.public.view
     def totals(self) -> str:

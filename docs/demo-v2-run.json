@@ -1,0 +1,176 @@
+{
+  "network": "studio",
+  "contract": "0x7B327c09C4A75D0ca9a3a891AB26c2C6c99BaAF0",
+  "accounts": {
+    "funder": "0x97503C29Af925a731129806193aE36054742E3E9",
+    "backer": "0xe1F92a0027A27128D50b5ED8671920DdBfD94739",
+    "scout": "0x5c30cB80106cf3611cCe210e83655b560aF762E1",
+    "reviewer": "0x8B46Bc5Df92cF9C40acDE6Eff10E3849C5501f31"
+  },
+  "steps": [
+    {
+      "name": "funder deposits 3 GEN",
+      "at": "2026-12-05T00:14:28.421Z",
+      "note": "ok",
+      "txs": [
+        {
+          "who": "funder",
+          "call": "deposit()",
+          "value": "3",
+          "hash": "0xf5c9a5a14530468d33eb2728034dc2fa74fb2ea4bb20259dc016d0be1852f133",
+          "status": "ACCEPTED",
+          "exec": "SUCCESS",
+          "returned": "3000000000000000000"
+        }
+      ]
+    },
+    {
+      "name": "open: Immich #31690, Android only (F-Droid app.alextran.immich)",
+      "at": "2026-12-05T00:15:38.150Z",
+      "note": {
+        "id": "bounty_0",
+        "app": "Immich",
+        "apple_id": "",
+        "fdroid_id": "app.alextran.immich",
+        "retro": true,
+        "link": "fdroid"
+      },
+      "txs": [
+        {
+          "who": "funder",
+          "call": "open_bounty(\"immich-app/immich\", 31690, \"\", \"app.alextran.immich\", \"\", \"2027-02-28\", 1, 0.5 GEN)",
+          "value": "0",
+          "hash": "0x6081431493cd5551ce2823778c6a589080a856a69080aa97a575f4152d7b8aa8",
+          "status": "ACCEPTED",
+          "exec": "SUCCESS",
+          "returned": "bounty_0"
+        }
+      ]
+    },
+    {
+      "name": "open: Immich #32040, both stores (App Store + F-Droid)",
+      "at": "2026-12-05T00:16:53.351Z",
+      "note": {
+        "id": "bounty_1",
+        "app": "Immich",
+        "apple_id": "1613945652",
+        "fdroid_id": "app.alextran.immich",
+        "retro": true,
+        "link": "seller_url+fdroid"
+      },
+      "txs": [
+        {
+          "who": "funder",
+          "call": "open_bounty(\"immich-app/immich\", 32040, \"1613945652\", \"app.alextran.immich\", \"\", \"2027-02-28\", 1, 0.5 GEN)",
+          "value": "0",
+          "hash": "0x418b2ddfc252aac4da2d90c63c5bf84ef48c2f38fcc7e06515140dfffa103e6e",
+          "status": "ACCEPTED",
+          "exec": "SUCCESS",
+          "returned": "bounty_1"
+        }
+      ]
+    },
+    {
+      "name": "open: Organic Maps #12661, Android only",
+      "at": "2026-12-05T00:18:08.666Z",
+      "note": {
+        "id": "bounty_2",
+        "app": "app.organicmaps",
+        "apple_id": "",
+        "fdroid_id": "app.organicmaps",
+        "retro": true,
+        "link": "fdroid"
+      },
+      "txs": [
+        {
+          "who": "funder",
+          "call": "open_bounty(\"organicmaps/organicmaps\", 12661, \"\", \"app.organicmaps\", \"\", \"2027-02-28\", 1, 0.5 GEN)",
+          "value": "0",
+          "hash": "0xdd8295531cc39a1cd2d47d83599c6a3e63b39c916aa6abcfabf357223244752f",
+          "status": "ACCEPTED",
+          "exec": "SUCCESS",
+          "returned": "bounty_2"
+        }
+      ]
+    },
+    {
+      "name": "open: Immich #25236, Android only",
+      "at": "2026-12-05T00:19:17.671Z",
+      "note": {
+        "id": "bounty_3",
+        "app": "Immich",
+        "apple_id": "",
+        "fdroid_id": "app.alextran.immich",
+        "retro": true,
+        "link": "fdroid"
+      },
+      "txs": [
+        {
+          "who": "funder",
+          "call": "open_bounty(\"immich-app/immich\", 25236, \"\", \"app.alextran.immich\", \"\", \"2027-02-28\", 1, 0.5 GEN)",
+          "value": "0",
+          "hash": "0xacbc51ce4649bd71e274764859fc6740791f3989a608417498276132e3070b84",
+          "status": "ACCEPTED",
+          "exec": "SUCCESS",
+          "returned": "bounty_3"
+        }
+      ]
+    },
+    {
+      "name": "refused: Immich's repo with Organic Maps' F-Droid package",
+      "at": "2026-12-05T00:19:31.554Z",
+      "note": "F-Droid builds app.organicmaps from organicmaps/organicmaps, not immich-app/immich",
+      "txs": [
+        {
+          "who": "funder",
+          "call": "open_bounty(\"immich-app/immich\", 31444, \"\", \"app.organicmaps\", \"\", \"2027-02-28\", 1, 0.5 GEN)",
+          "value": "0",
+          "hash": "0x2673e76a1385d408af327fb54ac7e934f55f83502d0d2a8923b96acbcd4cce50",
+          "status": "ACCEPTED",
+          "exec": "ERROR",
+          "refused": "F-Droid builds app.organicmaps from organicmaps/organicmaps, not immich-app/immich"
+        }
+      ]
+    },
+    {
+      "name": "backer adds 0.5 GEN to the two-store bounty",
+      "at": "2026-12-05T00:19:46.908Z",
+      "note": "ok",
+      "txs": [
+        {
+          "who": "backer",
+          "call": "deposit()",
+          "value": "0.5",
+          "hash": "0x1b2153db4f2051feea481cde81b500200b7573d59f121d4361a945eee955e9f4",
+          "status": "ACCEPTED",
+          "exec": "SUCCESS",
+          "returned": "500000000000000000"
+        },
+        {
+          "who": "backer",
+          "call": "back(\"bounty_1\", 0.5 GEN)",
+          "value": "0",
+          "hash": "0x8f7c4188ff0e581604d3e2f020574b4d009c1a9eed26906625c594d98b004c2b",
+          "status": "ACCEPTED",
+          "exec": "SUCCESS",
+          "returned": "1000000000000000000"
+        }
+      ]
+    },
+    {
+      "name": "reconcile after opening",
+      "at": "2026-12-05T00:20:36.023Z",
+      "note": {
+        "label": "four bounties open",
+        "pots": "2500000000000000000",
+        "reserved": "0",
+        "held": "0",
+        "owed": "1000000000000000000",
+        "expected": "3500000000000000000",
+        "balance": "3500000000000000000",
+        "ok": true
+      },
+      "txs": []
+    }
+  ]
+}

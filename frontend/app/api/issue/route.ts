@@ -2,7 +2,8 @@ import type { IssuePreview } from "@/lib/contracts/types";
 
 /**
  * What the contract will find for an issue, before anyone pays for a transaction: the issue, the change that closed it,
- * the release the App Store's version corresponds to, and the App Store app the repository names. The same rules the
+ * the release the App Store's version corresponds to, the App Store app the repository names and, for an F-Droid
+ * package, the build F-Droid offers and the commit it is built from. The same rules the
  * contract applies, run here without validators or the model.
  */
 
@@ -10,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 const GH = "https://api.github.com";
-const UA = "ShipBounty/1.0 (github.com/bars26/genlayer-shipbounty)";
+const UA = "ShipBounty/2.0 (github.com/bars26/genlayer-shipbounty)";
 
 function headers(): Record<string, string> {
   const h: Record<string, string> = { accept: "application/vnd.github+json", "user-agent": UA };
@@ -37,6 +38,25 @@ const atLeast = (a: number[], b: number[]) => {
 const cmp = (a: number[], b: number[]) => (atLeast(a, b) ? (atLeast(b, a) ? 0 : 1) : -1);
 const host = (u: string) => (u.trim().toLowerCase().match(/^https?:\/\/(?:www\.)?([^/:?#]+)/) ?? [])[1] ?? "";
 
+const PACKAGE = /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/;
+const REF = /^[A-Za-z0-9][A-Za-z0-9._/+-]{0,99}$/;
+
+/** F-Droid's metadata for a package: the GitHub repository it is built from, the app's name, and each build's commit. */
+async function fdroidMeta(pkg: string) {
+  const text = await fetch(`https://gitlab.com/fdroid/fdroiddata/-/raw/master/metadata/${pkg}.yml`, { headers: { "user-agent": UA }, cache: "no-store" }).then((x) => (x.ok ? x.text() : ""));
+  if (!text) return null;
+  const val = (v: string) => v.trim().replace(/^['"]|['"]$/g, "");
+  const src = text.match(/^(?:Repo|SourceCode):[ \t]*(.+)$/m)?.[1] ?? "";
+  const repo = (val(src).match(/github\.com\/([^/\s]+\/[^/\s]+?)(?:\.git)?\/?$/i) ?? [])[1] ?? "";
+  const name = val(text.match(/^(?:AutoName|Name):[ \t]*(.+)$/m)?.[1] ?? "");
+  const builds: { name: string; code: number; commit: string }[] = [];
+  for (const block of text.split(/\n\s*- versionName:/).slice(1)) {
+    const f = Object.fromEntries([...("versionName:" + block).matchAll(/^\s*(versionName|versionCode|commit):[ \t]*(.+)$/gm)].map((m) => [m[1], val(m[2])]));
+    if (f.versionName && f.versionCode && f.commit) builds.push({ name: f.versionName, code: Number(f.versionCode), commit: f.commit });
+  }
+  return { repo, name, builds };
+}
+
 /** "owner/repo#123", "owner/repo 123" or a github.com issue link. */
 function parse(q: string): { repo: string; n: number } | null {
   const m = q.trim().match(/(?:github\.com\/)?([A-Za-z0-9][A-Za-z0-9-]{0,38}\/[A-Za-z0-9._-]{1,100}?)(?:\/issues\/|#|\s+)(\d{1,9})\b/);
@@ -48,6 +68,8 @@ export async function GET(request: Request) {
   const parsed = parse(q.get("q") ?? "");
   const appleId = (q.get("apple") ?? "").trim();
   const prefix = (q.get("prefix") ?? "").trim();
+  const pkg = (q.get("fdroid") ?? "").trim();
+  if (pkg && !PACKAGE.test(pkg)) return Response.json({ error: "An F-Droid package looks like org.example.app" }, { status: 400 });
   if (!parsed) return Response.json({ error: "Paste a GitHub issue, like github.com/Dimillian/IceCubesApp/issues/2512" }, { status: 400 });
   const { repo, n } = parsed;
   try {
@@ -56,7 +78,7 @@ export async function GET(request: Request) {
     if (!issue || issue.pull_request) return Response.json({ error: `${repo} has no issue #${n}` }, { status: 404 });
     const preview: IssuePreview = {
       repo: r.full_name, number: n, title: issue.title, state: issue.state, reason: issue.state_reason ?? "", url: issue.html_url,
-      app: null, change: null, release: null, shipped: false, wallet: "", note: "",
+      app: null, change: null, release: null, android: null, shipped: false, wallet: "", note: "",
     };
 
     // The App Store app the repository names: an id in its homepage or README, or the one given.
@@ -115,6 +137,30 @@ export async function GET(request: Request) {
           const comparison = await gh(`/repos/${repo}/compare/${encodeURIComponent(target.tag_name)}...${sha}`);
           preview.shipped = ["behind", "identical"].includes(comparison?.status) && !!preview.app && preview.app.released >= merged;
         }
+        if (pkg) {
+          // The version F-Droid offers (its suggested, published code), its build in F-Droid's metadata, and the compare.
+          const [api, meta] = await Promise.all([
+            fetch(`https://f-droid.org/api/v1/packages/${pkg}`, { headers: { "user-agent": UA }, cache: "no-store" }).then((x) => (x.ok ? x.json() : null)),
+            fdroidMeta(pkg),
+          ]);
+          if (api && meta) {
+            const code = Number(api.suggestedVersionCode);
+            const published = (api.packages ?? []).find((x: any) => Number(x.versionCode) === code);
+            const build = meta.builds.find((x) => x.code === code);
+            let contains = false;
+            if (published && build && REF.test(build.commit)) {
+              const c = await gh(`/repos/${repo}/compare/${encodeURIComponent(build.commit)}...${sha}`);
+              contains = ["behind", "identical"].includes(c?.status);
+            }
+            let waiting = false;
+            if (!contains) {
+              const newer = meta.builds.filter((x) => x.code > code && REF.test(x.commit)).sort((x, y) => y.code - x.code)[0];
+              if (newer) waiting = ["behind", "identical"].includes((await gh(`/repos/${repo}/compare/${encodeURIComponent(newer.commit)}...${sha}`))?.status);
+            }
+            preview.android = { package: pkg, name: meta.name || pkg, source: meta.repo, linked: meta.repo.toLowerCase() === repo.toLowerCase(),
+              version: published?.versionName ?? "", code, commit: build?.commit ?? "", contains, waiting };
+          }
+        }
         if (author) {
           const u = await gh(`/users/${author}`);
           const w = [...String(u?.bio ?? "").matchAll(/genlayer[^0-9a-zA-Z]{0,24}(?:wallet|address)?[^0-9a-zA-Z]{0,8}(0x[0-9a-fA-F]{40})/gi)].map((m) => m[1].toLowerCase());
@@ -122,12 +168,20 @@ export async function GET(request: Request) {
         }
       }
     }
+    const a = preview.android;
+    const androidNote = !pkg ? "" : !a ? ` F-Droid has no package ${pkg}.`
+      : !a.linked ? ` F-Droid builds ${pkg} from ${a.source || "a source outside GitHub"}, not ${preview.repo}: a bounty would be refused.`
+      : a.contains ? ` F-Droid ${a.version} is built from ${a.commit.slice(0, 12)}, which has the change.`
+      : a.waiting ? ` F-Droid has built the change in a newer version it does not offer yet: an Android claim would wait.`
+      : preview.change ? ` F-Droid ${a.version || "(no published build)"} does not have the change yet.` : "";
     preview.note =
       issue.state !== "closed" ? "Open: a bounty now pays a fix merged later, once it is in the App Store."
       : issue.state_reason !== "completed" ? "Closed as not planned: a claim would be refused."
       : !preview.change ? "No commit or merged PR closed it: a claim would be refused."
       : preview.shipped ? "Fixed, released and live in the App Store: a bounty opened now is retroactive and can be claimed at once (the model then reads the change against the issue)."
+      : !preview.app ? "Fixed; no App Store app checked."
       : "Fixed, but the App Store does not have it yet: a claim would wait.";
+    preview.note += androidNote;
     return Response.json(preview, { headers: { "Cache-Control": "public, s-maxage=120, stale-while-revalidate=600" } });
   } catch (err: any) {
     return Response.json({ error: err?.message ?? String(err) }, { status: 502, headers: { "Cache-Control": "no-store" } });

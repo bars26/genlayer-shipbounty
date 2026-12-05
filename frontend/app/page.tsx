@@ -13,10 +13,10 @@ import { formatGen, wei } from "@/lib/contracts/types";
 import { useRegistry } from "@/lib/hooks/useShipBounty";
 
 const STEPS = [
-  { icon: CircleDollarSign, title: "Back an issue", body: "Users put GEN on a GitHub issue of an open-source iOS app: a bug they want fixed or a feature they want. Anyone can add to it." },
+  { icon: CircleDollarSign, title: "Back an issue", body: "Users put GEN on a GitHub issue of an open-source mobile app: a bug they want fixed or a feature they want. Anyone can add to it." },
   { icon: GitMerge, title: "A developer fixes it", body: "Someone writes the change; the maintainers merge it and close the issue. Merged is not shipped yet." },
-  { icon: Smartphone, title: "It ships", body: "Validators read the issue, the change, GitHub's releases and the App Store: the version users have must contain the fix. The model checks the change delivers the issue." },
-  { icon: Wallet, title: "The author is paid", body: "After a week in the App Store (and a stake-backed dispute window) the bounty goes to the GenLayer wallet in the author's GitHub bio." },
+  { icon: Smartphone, title: "It ships", body: "Validators read the issue, the change, GitHub's releases, the App Store and F-Droid: the version users have must contain the fix. The model checks the change delivers the issue." },
+  { icon: Wallet, title: "The author is paid", body: "After a week in users' hands (and a stake-backed dispute window) the bounty goes to the GenLayer wallet in the author's GitHub bio." },
 ];
 
 export default function HomePage() {
@@ -36,11 +36,11 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto space-y-10">
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 space-y-4 lg:pt-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0A84FF]">Issue bounties for open-source iOS apps</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0A84FF]">Issue bounties for open-source iOS and Android apps</p>
               <h1 className="display text-5xl md:text-6xl leading-[1.02]">Paid when it ships, not when it merges.</h1>
               <p className="text-lg text-muted-foreground">
                 Back a GitHub issue with GEN. GenLayer validators follow the fix from the issue to the pull request, to the release, to the
-                version the App Store actually offers, and pay the developer who wrote it once users have it.
+                version the App Store or F-Droid actually offers, and pay the developer who wrote it once users have it.
               </p>
               <dl className="flex gap-8 pt-1">
                 <div>
@@ -88,7 +88,7 @@ export default function HomePage() {
             <p className="mt-3 text-xs text-muted-foreground">
               Looking needs no wallet. To back an issue or claim a bounty, connect MetaMask and press Test GEN for free GenLayer Studio tokens. The
               bounties below are demo bounties funded by test wallets with test GEN, not offers to these developers; the issues, changes, releases
-              and App Store versions they check are real.
+              App Store versions and F-Droid builds they check are real.
             </p>
           </section>
 
@@ -116,8 +116,9 @@ export default function HomePage() {
               <div className="brand-card p-5 space-y-3 text-sm">
                 <h3 className="display text-xl">How a claim is checked</h3>
                 <p>
-                  <strong>The app is the repo&apos;s.</strong> When a bounty is opened, validators check the repository names the App Store app:
-                  its README or homepage links the app&apos;s id, or the app&apos;s seller website is the repository&apos;s homepage.
+                  <strong>The app is the repo&apos;s.</strong> When a bounty is opened, validators check the repository names the App Store app
+                  (its README or homepage links the app&apos;s id, or the app&apos;s seller website is the repository&apos;s homepage), and that
+                  F-Droid&apos;s metadata for the Android package builds it from this repository. A bounty may name either store or both.
                 </p>
                 <p>
                   <strong>The fix, from the issue.</strong> The issue must be closed as completed. The change is the commit on its closing event
@@ -127,7 +128,8 @@ export default function HomePage() {
                 <p>
                   <strong>Shipped means users have it.</strong> Validators read the App Store&apos;s current version, find the GitHub release it
                   corresponds to, and check (with GitHub&apos;s compare) that the change is in it, and that the App Store build is newer than the
-                  merge. Merged but unreleased, or released but not yet in the App Store, waits.
+                  merge. On Android, they read the version F-Droid offers, find its build recipe in F-Droid&apos;s metadata, and check the commit it
+                  is built from contains the change. Merged but unreleased, or built but not yet offered, waits. A two-store bounty needs both.
                 </p>
                 <p>
                   <strong>The model reads the change.</strong> Given the issue and the change&apos;s description, it says whether the change
@@ -135,7 +137,8 @@ export default function HomePage() {
                 </p>
                 <p>
                   <strong>A week in users&apos; hands.</strong> The pot is reserved, then confirmed once the shipping version has been out the
-                  survival period, if the issue is still closed and the App Store still has the release. Anyone may dispute before that with 10% at
+                  survival period (counted from the claim on Android, since F-Droid publishes no date), if the issue is still closed and each store
+                  still offers a version with the fix. Anyone may dispute before that with 10% at
                   stake: validators make the whole ruling again.
                 </p>
                 <p>
@@ -150,7 +153,7 @@ export default function HomePage() {
         </div>
       </main>
       <footer className="border-t border-border py-4 px-4 text-center text-sm text-muted-foreground">
-        Data: GitHub&apos;s public API and Apple&apos;s App Store lookup, as published ·{" "}
+        Data: GitHub&apos;s public API, Apple&apos;s App Store lookup and F-Droid&apos;s API and metadata, as published ·{" "}
         <a href="https://genlayer.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
           Built on GenLayer
         </a>

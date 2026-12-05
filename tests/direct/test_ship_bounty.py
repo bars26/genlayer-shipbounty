@@ -18,6 +18,10 @@ APPLE_ID = "6444915884"
 APPLE = f"https://itunes.apple.com/lookup?id={APPLE_ID}"
 SHA = "a" * 40
 NOW = "2026-11-26T12:00:00Z"
+PKG = "app.icecream.android"
+FDROID_API = f"https://f-droid.org/api/v1/packages/{PKG}"
+FDROID_META = f"https://gitlab.com/fdroid/fdroiddata/-/raw/master/metadata/{PKG}.yml"
+BUILD_216 = "b" * 40  # the commit F-Droid built 2.1.6 from
 
 
 def _web(vm, url, body, status=200):
@@ -54,10 +58,31 @@ def _app(version="2.1.6", released="2026-10-14T18:20:09Z", seller="https://icecr
                                             "currentVersionReleaseDate": released, "sellerUrl": seller}]}
 
 
+def _meta(source=f"https://github.com/{REPO}.git", builds=(("2.1.5", 215, "v2.1.5"), ("'2.1.6'", 216, BUILD_216))):
+    """F-Droid metadata as fdroiddata writes it (quoted versions, other build keys, sections around Builds)."""
+    lines = ["Categories:", "  - Internet", "License: GPL-3.0-only", f"SourceCode: {source}", "", "AutoName: Ice Cream", "",
+             "RepoType: git", f"Repo: {source}", "", "Builds:"]
+    for name, code, commit in builds:
+        lines += [f"  - versionName: {name}", f"    versionCode: {code}", f"    commit: {commit}", "    subdir: app", "    gradle:",
+                  "      - yes", ""]
+    return "\n".join(lines + ["AutoUpdateMode: Version", "UpdateCheckMode: Tags", "CurrentVersion: 2.1.6", ""])
+
+
+def _fdroid_setup(vm, published=((216, "2.1.6"), (215, "2.1.5")), suggested=216, meta=None, api_status=200, meta_status=200,
+                  compare=None):
+    api = {"packageName": PKG, "suggestedVersionCode": suggested,
+           "packages": [{"versionName": n, "versionCode": c} for c, n in published]}
+    _web(vm, FDROID_API, api, api_status)
+    _web(vm, FDROID_META, meta if meta is not None else _meta(), meta_status)
+    for commit, status in (compare if compare is not None else {BUILD_216: "behind", "v2.1.5": "ahead"}).items():
+        _web(vm, f"{GH}/repos/{REPO}/compare/{commit}...{SHA}", {"status": status})
+
+
 def _setup(vm, issue=None, timeline=None, pulls=None, commit=None, releases=None, compare=None, app=None, user_bio="",
            repo=None, readme=f"[App Store](https://apps.apple.com/us/app/ice-cream/id{APPLE_ID})", delivers="FULL",
-           issue_status=200, releases_status=200, apple_status=200, extra=()):
+           issue_status=200, releases_status=200, apple_status=200, extra=(), fdroid=None):
     vm.clear_mocks()
+    _fdroid_setup(vm, **(fdroid or {}))
     _web(vm, f"{GH}/repos/{REPO}", repo or {"full_name": REPO, "homepage": "https://icecream.app", "archived": False})
     _web(vm, f"https://raw.githubusercontent.com/{REPO}/HEAD/README.md", readme or "", 200 if readme is not None else 404)
     _web(vm, f"{GH}/repos/{REPO}/readme", readme or "", 200 if readme is not None else 404)
@@ -81,9 +106,12 @@ def _setup(vm, issue=None, timeline=None, pulls=None, commit=None, releases=None
 
 def _at(vm, ts):
     vm.warp(ts)
-    raw = getattr(sys.modules.get("genlayer.gl"), "message_raw", None)
-    if isinstance(raw, dict):
-        raw["datetime"] = ts
+    # The harness reads the block time into the SDK's message once; move it in the loaded module too (genlayer.gl on
+    # the Studio runner, genlayer.message on the Bradbury one).
+    for module, name in (("genlayer.gl", "message_raw"), ("genlayer.message", "raw")):
+        raw = getattr(sys.modules.get(module), name, None)
+        if isinstance(raw, dict):
+            raw["datetime"] = ts
 
 
 def _deposit(vm, c, who, amount):
@@ -108,7 +136,7 @@ def _open(vm, deploy, who, expect=None, setup=None, deposit=AMOUNT, **terms):
     c = deploy(CONTRACT_PATH)
     _deposit(vm, c, who, deposit)
     _setup(vm, **(setup or {}))
-    args = dict(repo=REPO, issue=N, apple_id=APPLE_ID, tag_prefix="", deadline="2027-01-31", survival_days=7, amount=AMOUNT)
+    args = dict(repo=REPO, issue=N, apple_id=APPLE_ID, fdroid_id="", tag_prefix="", deadline="2027-01-31", survival_days=7, amount=AMOUNT)
     args.update(terms)
     vm.sender = who
     if expect:
@@ -158,7 +186,7 @@ def test_a_readme_only_the_api_serves_counts(direct_vm, direct_deploy, direct_al
     _deposit(direct_vm, c, direct_alice, AMOUNT)
     _setup(direct_vm, app=_app(seller="https://other.example"))
     _web(direct_vm, f"https://raw.githubusercontent.com/{REPO}/HEAD/README.md", "", 404)  # README.rst, say
-    bid = c.open_bounty(REPO, N, APPLE_ID, "", "2027-01-31", 7, AMOUNT)
+    bid = c.open_bounty(REPO, N, APPLE_ID, "", "", "2027-01-31", 7, AMOUNT)
     assert json.loads(c.get_bounty(bid).history_json)[0]["link"] == "readme"
 
 
@@ -174,7 +202,7 @@ def test_other_ways_a_repo_names_its_app(direct_vm, direct_deploy, direct_alice,
 @pytest.mark.parametrize("setup, reason", [
     (dict(readme="no link", app=_app(seller="https://other.example")), "does not name App Store app"),
     (dict(readme=f"see apps.apple.com/app/id{APPLE_ID}9", app=_app(seller="https://other.example")), "does not name App Store app"),  # another id
-    (dict(repo={"full_name": REPO, "homepage": "", "archived": True}), "does not name App Store app"),
+    (dict(repo={"full_name": REPO, "homepage": "", "archived": True}), "is archived"),
     (dict(issue=_issue(pr=True)), "has no issue"),
     (dict(issue_status=404), "has no issue"),
     (dict(apple_status=500), "could not be read right now"),
@@ -197,7 +225,7 @@ def test_repo_urls_are_accepted_and_one_bounty_per_issue(direct_vm, direct_deplo
     assert c.get_bounty(bid).repo == REPO
     _setup(direct_vm)
     with direct_vm.expect_revert("already has a bounty"):
-        c.open_bounty(REPO, N, APPLE_ID, "", "2027-01-31", 7, AMOUNT)
+        c.open_bounty(REPO, N, APPLE_ID, "", "", "2027-01-31", 7, AMOUNT)
 
 
 def test_backers_add_up_and_are_capped(direct_vm, direct_alice, direct_bob, retro):
@@ -439,11 +467,135 @@ def test_an_uncollected_payment_returns_to_the_backers_after_90_days(direct_vm, 
 # --- helpers through views -------------------------------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("tag, app, shipped", [
-    ("2.1.6", "2.1.6", True), ("iOS-7.3.1-7244", "7.3.1", True), ("releases/2026.11.17", "2026.11.17", True),
-    ("v2026.11.0-bwpm", "2026.11.1", True), ("2026.08", "2026.08", True), ("2.1.6", "2.1.5", False), ("2.1", "2.1.0", True),
-    ("build-355", "2.1.6", False),
+# --- Android: F-Droid ----------------------------------------------------------------------------------------------------
+
+
+def _android(vm, deploy, who, **kw):
+    return _open(vm, deploy, who, apple_id="", fdroid_id=PKG, **kw)
+
+
+def test_an_android_bounty_names_the_f_droid_package_built_from_the_repo(direct_vm, direct_deploy, direct_alice):
+    c, bid = _android(direct_vm, direct_deploy, direct_alice, setup=dict(readme="no App Store link"))
+    b = c.get_bounty(bid)
+    assert (b.apple_id, b.fdroid_id, b.app, b.state) == ("", PKG, "Ice Cream", "open")
+    assert json.loads(b.history_json)[0]["link"] == "fdroid"
+
+
+def test_a_bounty_can_name_both_stores(direct_vm, direct_deploy, direct_alice):
+    c, bid = _open(direct_vm, direct_deploy, direct_alice, fdroid_id=PKG)
+    b = c.get_bounty(bid)
+    assert (b.apple_id, b.fdroid_id, b.app) == (APPLE_ID, PKG, "Ice Cream")
+    assert json.loads(b.history_json)[0]["link"] == "readme+fdroid"
+
+
+@pytest.mark.parametrize("fdroid, reason", [
+    (dict(meta=_meta(source="https://codeberg.org/acme/icecream.git")), "from a source outside GitHub, not acme/icecream"),
+    (dict(meta=_meta(source="https://github.com/someone/fork")), "from someone/fork, not acme/icecream"),
+    (dict(api_status=404), "F-Droid does not publish app.icecream.android"),
+    (dict(published=()), "F-Droid does not publish app.icecream.android"),
+    (dict(meta_status=503), "could not be read right now"),
 ])
-def test_check_versions(retro, tag, app, shipped):  # noqa: D103
-    c, _ = retro
-    assert json.loads(c.check_versions(tag, app))["shipped"] is shipped
+def test_f_droid_must_build_the_package_from_this_repo(direct_vm, direct_deploy, direct_alice, fdroid, reason):
+    _android(direct_vm, direct_deploy, direct_alice, setup=dict(fdroid=fdroid), expect=reason)
+
+
+@pytest.mark.parametrize("terms, reason", [
+    (dict(apple_id="", fdroid_id=""), "name at least one store"),
+    (dict(fdroid_id="not a package"), "fdroid_id must be"),
+    (dict(fdroid_id="icecream"), "fdroid_id must be"),
+])
+def test_bad_store_terms_are_refused(direct_vm, direct_deploy, direct_alice, terms, reason):
+    _open(direct_vm, direct_deploy, direct_alice, expect=reason, **terms)
+
+
+def test_an_android_fix_ships_when_f_droid_builds_the_offered_version_from_a_commit_that_has_it(direct_vm, direct_deploy, direct_alice, direct_bob):
+    c, bid = _android(direct_vm, direct_deploy, direct_alice)
+    cid = _claim(direct_vm, c, bid, direct_bob, fdroid=dict(compare={BUILD_216: "behind"}))
+    cl = c.get_claim(cid)
+    assert (cl.verdict, cl.code, cl.state, cl.android_version, int(cl.android_code), cl.version) == ("SHIPPED", "shipped", "held", "2.1.6", 216, "")
+    assert cl.held_until == "2026-12-03T12:00:00"  # F-Droid gives no publication date: seven days from the claim
+    f = json.loads(cl.reading_json)["facts"]
+    assert f["android"] == {"version": "2.1.6", "code": 216, "commit": BUILD_216} and "app" not in f and "release" not in f
+    assert "F-Droid: 2.1.6 (216) built from bbbbbbbbbbbb" in cl.why
+    _balance(c)
+
+
+@pytest.mark.parametrize("fdroid, code", [
+    (dict(compare={BUILD_216: "ahead"}), "not_on_fdroid"),  # no build has the change yet
+    (dict(published=((215, "2.1.5"),), suggested=215, compare={"v2.1.5": "ahead", BUILD_216: "behind"}), "fdroid_not_published"),  # built, not offered yet
+    (dict(published=((215, "2.1.5"),), suggested=215, compare={"v2.1.5": "ahead", BUILD_216: "ahead"}), "not_on_fdroid"),
+    (dict(published=((217, "2.1.7"),), suggested=217), "no_fdroid_build"),  # the metadata names no commit for the offered version
+    (dict(meta=_meta(builds=(("2.1.6", 216, "$(rm -rf /)"),))), "no_fdroid_build"),  # not a commit or a tag
+    (dict(api_status=404), "not_on_fdroid"),  # F-Droid stopped publishing the app
+])
+def test_android_rulings(direct_vm, direct_deploy, direct_alice, direct_bob, fdroid, code):
+    c, bid = _android(direct_vm, direct_deploy, direct_alice)
+    cl = c.get_claim(_claim(direct_vm, c, bid, direct_bob, fdroid=fdroid))
+    assert (cl.verdict, cl.code, cl.state) == ("UNCLEAR", code, "refused")
+    assert c.get_bounty(bid).state == "open"
+
+
+def test_the_suggested_version_is_what_users_get(direct_vm, direct_deploy, direct_alice, direct_bob):
+    # F-Droid publishes 2.1.6 but still suggests 2.1.5 (say, 2.1.6 is a beta): users do not have the change yet.
+    c, bid = _android(direct_vm, direct_deploy, direct_alice)
+    cl = c.get_claim(_claim(direct_vm, c, bid, direct_bob, fdroid=dict(suggested=215, compare={"v2.1.5": "ahead", BUILD_216: "behind"})))
+    assert cl.code == "fdroid_not_published"
+
+
+def test_a_two_store_bounty_needs_both(direct_vm, direct_deploy, direct_alice, direct_bob):
+    c, bid = _open(direct_vm, direct_deploy, direct_alice, fdroid_id=PKG)
+    no_android = dict(published=((215, "2.1.5"),), suggested=215, compare={"v2.1.5": "ahead", BUILD_216: "behind"})
+    assert c.get_claim(_claim(direct_vm, c, bid, direct_bob, fdroid=no_android)).code == "fdroid_not_published"
+    assert c.get_claim(_claim(direct_vm, c, bid, direct_bob, app=_app("2.1.5"))).code == "not_in_app_store"  # iOS lags now
+    cl = c.get_claim(_claim(direct_vm, c, bid, direct_bob))
+    assert (cl.verdict, cl.version, cl.android_version) == ("SHIPPED", "2.1.6", "2.1.6")
+    assert cl.held_until == "2026-12-03T12:00:00"  # counted from the claim when F-Droid is named
+
+
+def test_unreadable_f_droid_records_nothing(direct_vm, direct_deploy, direct_alice, direct_bob):
+    c, bid = _android(direct_vm, direct_deploy, direct_alice)
+    _claim(direct_vm, c, bid, direct_bob, expect="could not be read right now (fdroid)", fdroid=dict(meta_status=500))
+    _claim(direct_vm, c, bid, direct_bob, expect="could not be read right now (fdroid)", fdroid=dict(api_status=429))
+    assert json.loads(c.get_bounty(bid).history_json)[-1]["event"] == "opened"
+
+
+def _android_shipped(vm, deploy, backer, scout):
+    c, bid = _android(vm, deploy, backer)
+    cid = _claim(vm, c, bid, scout)
+    _at(vm, "2026-12-04T00:00:00Z")
+    return c, bid, cid
+
+
+@pytest.mark.parametrize("fdroid, state", [
+    (dict(), "paid"),
+    (dict(published=((217, "2.1.7"),), suggested=217), "paid"),  # a newer build is fine
+    (dict(published=((215, "2.1.5"),), suggested=215), "reverted"),  # F-Droid went back to a build without the change
+    (dict(api_status=404), "reverted"),  # F-Droid dropped the app
+])
+def test_android_confirmation_rechecks_f_droid(direct_vm, direct_deploy, direct_alice, direct_bob, direct_charlie, fdroid, state):
+    c, bid, cid = _android_shipped(direct_vm, direct_deploy, direct_alice, direct_bob)
+    _setup(direct_vm, user_bio=f"GenLayer wallet: {to_hex(direct_charlie)}", fdroid=fdroid)
+    assert c.confirm(cid) == state
+    r = json.loads(c.get_claim(cid).confirm_json)
+    assert "in_store" not in r and r["on_fdroid"] == (state == "paid")
+    _balance(c)
+
+
+def test_android_confirmation_waits_for_readable_f_droid(direct_vm, direct_deploy, direct_alice, direct_bob):
+    c, bid, cid = _android_shipped(direct_vm, direct_deploy, direct_alice, direct_bob)
+    _setup(direct_vm, fdroid=dict(api_status=503))
+    with direct_vm.expect_revert("could not be read right now (fdroid)"):
+        c.confirm(cid)
+    assert c.get_claim(cid).state == "held"
+
+
+def test_an_android_dispute_reads_f_droid_again(direct_vm, direct_deploy, direct_alice, direct_bob, direct_charlie):
+    c, bid = _android(direct_vm, direct_deploy, direct_alice)
+    cid = _claim(direct_vm, c, bid, direct_bob)
+    _deposit(direct_vm, c, direct_charlie, AMOUNT // 10)
+    # Read again, the model finds the change does not do what the issue asked: the claim does not stand.
+    _setup(direct_vm, delivers="NO")
+    direct_vm.sender = direct_charlie
+    assert c.dispute(cid) == "UPHELD"
+    assert _owed(c, direct_charlie) == AMOUNT // 10 + AMOUNT // 10 and c.get_bounty(bid).state == "open"
+    _balance(c)
