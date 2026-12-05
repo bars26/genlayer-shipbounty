@@ -104,7 +104,9 @@ class ShipBounty {
     this.account = (address || undefined) as `0x${string}` | undefined;
     if (network.id === "bradbury") {
       this.client = createBradburyClient({ chain: testnetBradbury, ...(address ? { account: address as `0x${string}` } : {}) } as any);
-      this.reader = createBradburyClient({ chain: testnetBradbury, endpoint: network.readRpc } as any);
+      // In the browser, reads go through the site's own relay: the node RPC refuses the browser's CORS preflight.
+      const endpoint = typeof window !== "undefined" ? `${window.location.origin}/api/rpc` : network.readRpc;
+      this.reader = createBradburyClient({ chain: testnetBradbury, endpoint } as any);
     } else {
       const config: any = { chain: studionet, endpoint: network.rpc };
       if (address) config.account = address as `0x${string}`;
