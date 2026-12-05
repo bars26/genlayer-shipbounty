@@ -98,6 +98,10 @@ published on both the App Store and F-Droid. Every transaction, ruling and recon
 - **Refused, taking nothing:** a bounty on Immich's repository with Organic Maps' F-Droid package; confirming before
   the survival day is over.
 - `totals()` matched the contract's on-chain balance at every step.
+- **A MetaMask test from the live app on Bradbury** (`docs/bradbury/ui-test.json`): the tester deposited 0.1 GEN, opened
+  a two-store bounty on Immich #32337 (OCR text cached twice in the mobile app; `bounty_3`) and claimed it: **SHIPPED**,
+  PR #32611 in release v3.4.2, App Store v3.4.2 and F-Droid 3.4.2, the model found it delivers the issue. Three
+  transactions, accepted by the five validators; the books matched afterwards.
 
 **GenLayer Studio**, `scripts/demo-v2.mjs`, the same three cases plus one more, with the same rulings:
 

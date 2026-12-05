@@ -190,7 +190,7 @@ export function BountyCard({ bounty: b, claims, highlight }: { bounty: Bounty; c
             {open && (
               <>
                 <Button size="sm" onClick={() => write({ kind: "claim", bountyId: b.id })} disabled={!!pending}>
-                  {pending === `claim:${b.id}` && <Loader2 className="w-4 h-4 animate-spin" />} Claim (validators read GitHub and the {storesOf(b)})
+                  {pending === `claim:${b.id}` && <Loader2 className="w-4 h-4 animate-spin" />} Claim (validators read {["GitHub", b.apple_id ? "the App Store" : "", b.fdroid_id ? "F-Droid" : ""].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1")})
                 </Button>
                 <div className="flex items-center gap-1">
                   <Input className="h-8 w-20" value={more} onChange={(e) => setMore(e.target.value)} inputMode="decimal" aria-label="Amount to add" />

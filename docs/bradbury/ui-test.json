@@ -1,0 +1,107 @@
+{
+  "network": "bradbury",
+  "contract": "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29",
+  "tester": "0x4F80B5c475fcEd34fc9A07FfCcF39E1Adc1406bf",
+  "at": "2026-12-05T07:37:07.217Z",
+  "how": "MetaMask, from https://shipbounty-bars26.vercel.app/?network=bradbury",
+  "steps": [
+    "deposit 0.1 GEN",
+    "open_bounty immich-app/immich#32337, App Store 1613945652 + F-Droid app.alextran.immich, 0.1 GEN",
+    "claim bounty_3"
+  ],
+  "txs": [
+    {
+      "hash": "0x7f5dfb11b1b86421fd0286cdf0d0b1d3c15af824ae445b0a0f0b72885e236821",
+      "status": "ACCEPTED",
+      "execution": "FINISHED_WITH_RETURN",
+      "votes": [
+        "RETURN",
+        "RETURN",
+        "RETURN",
+        "RETURN",
+        "RETURN"
+      ],
+      "step": "deposit 0.1 GEN"
+    },
+    {
+      "hash": "0x06906fade4cf73c920f97c809ca8deea70bb06723b31ff75d571e6d2e6ca537f",
+      "status": "ACCEPTED",
+      "execution": "FINISHED_WITH_RETURN",
+      "votes": [
+        "RETURN",
+        "RETURN",
+        "RETURN",
+        "RETURN",
+        "RETURN"
+      ],
+      "step": "open_bounty immich-app/immich#32337, App Store 1613945652 + F-Droid app.alextran.immich, 0.1 GEN"
+    },
+    {
+      "hash": "0x23f93f77020a0e706c594801f32b79793e9887c4acc99bf62e00c0456bdf28c2",
+      "status": "ACCEPTED",
+      "execution": "FINISHED_WITH_RETURN",
+      "votes": [
+        "RETURN",
+        "RETURN",
+        "RETURN",
+        "RETURN",
+        "TIMEOUT"
+      ],
+      "step": "claim bounty_3"
+    }
+  ],
+  "bounty": {
+    "app": "Immich",
+    "apple_id": "1613945652",
+    "backers_json": "[[\"0x4f80b5c475fced34fc9a07ffccf39e1adc1406bf\", \"100000000000000000\"]]",
+    "claim_id": "claim_3",
+    "deadline": "2027-02-03",
+    "fdroid_id": "app.alextran.immich",
+    "history_json": "[{\"amount\": \"100000000000000000\", \"at\": \"2026-12-05T07:31:26\", \"event\": \"opened\", \"link\": \"seller_url+fdroid\", \"retro\": true}, {\"at\": \"2026-12-05T07:35:25\", \"claim\": \"claim_3\", \"code\": \"shipped\", \"event\": \"claimed\", \"verdict\": \"SHIPPED\"}]",
+    "id": "bounty_3",
+    "issue": 32337,
+    "opened_at": "2026-12-05T07:31:26",
+    "opener": "0x4f80b5c475fced34fc9a07ffccf39e1adc1406bf",
+    "paid_total": 0,
+    "pot": 0,
+    "prefix": "",
+    "repo": "immich-app/immich",
+    "reserved": "100000000000000000",
+    "retro": true,
+    "returned_total": 0,
+    "state": "held",
+    "survival_days": 7,
+    "title": "OCR caching bug in mobile app"
+  },
+  "claim": {
+    "amount": "100000000000000000",
+    "android_code": 3040299,
+    "android_version": "3.4.2",
+    "author": "F-Ethan",
+    "author_wallet": "",
+    "bonus": 0,
+    "bounty_id": "bounty_3",
+    "claimer": "0x4f80b5c475fced34fc9a07ffccf39e1adc1406bf",
+    "code": "shipped",
+    "confirm_json": "",
+    "dispute_json": "",
+    "disputed_by": "",
+    "held_until": "2026-12-12T07:35:25",
+    "id": "claim_3",
+    "reading_json": "{\"code\": \"shipped\", \"facts\": {\"android\": {\"code\": 3040299, \"commit\": \"b6b4b80df113656bfa4872cab31c7319e89438a9\", \"version\": \"3.4.2\"}, \"app\": {\"released\": \"2026-11-19T05:29:28\", \"version\": \"v3.4.2\"}, \"change\": {\"author\": \"F-Ethan\", \"kind\": \"pr\", \"merged_at\": \"2026-10-29T09:31:55\", \"number\": 32611, \"sha\": \"56ed326acda2220fc7e3b21b17b3c8d24daf99cc\", \"title\": \"fix(mobile): ocr delete by asset\"}, \"closed_at\": \"2026-10-29T09:31:57\", \"issue_state\": \"closed\", \"reason\": \"completed\", \"release\": {\"published\": \"2026-11-18T20:14:51\", \"tag\": \"v3.4.2\", \"version\": \"3.4.2\"}, \"title\": \"OCR caching bug in mobile app\"}, \"judged\": {\"delivers\": \"FULL\", \"reason\": \"The change fixes the mobile sync deletion logic so cached OCR rows are removed by asset ID before updated OCR is applied, directly addressing the overlapping stale OCR text bug.\"}, \"packet_sha256\": \"87bec7f884a8cea8c1baa064c35f7bd0e4a040c7deb892950ac600049038c4aa\", \"read_at\": \"2026-12-05T07:35:25\", \"state\": \"ok\", \"verdict\": \"SHIPPED\"}",
+    "state": "held",
+    "submitted_at": "2026-12-05T07:35:25",
+    "verdict": "SHIPPED",
+    "version": "3.4.2",
+    "why": "SHIPPED: Closed by a change that delivers it, in every store named. PR #32611 by F-Ethan (fix(mobile): ocr delete by asset), merged 2026-10-29 09:31:55 UTC. In release v3.4.2. App Store: v3.4.2 since 2026-11-19. F-Droid: 3.4.2 (3040299) built from b6b4b80df113. Model: FULL, The change fixes the mobile sync deletion logic so cached OCR rows are removed by asset ID before updated OCR is applied, directly addressing the overlapping stale OCR text bug."
+  },
+  "totals": {
+    "pots": "1000000000000000000",
+    "reserved": "650000000000000000",
+    "held": "0",
+    "owed": "100000000000000000",
+    "expected_balance": "1750000000000000000",
+    "withdrawn": "0"
+  },
+  "contract_balance": "1750000000000000000"
+}
