@@ -357,6 +357,111 @@
         "ok": true
       },
       "txs": []
+    },
+    {
+      "name": "confirm: Immich #32040",
+      "at": "2026-12-06T14:19:50.925Z",
+      "note": {
+        "claim": "claim_1",
+        "state": "awaiting_wallet",
+        "confirm": {
+          "app_version": "v3.4.2",
+          "fdroid_version": "3.4.2",
+          "in_store": true,
+          "on_fdroid": true,
+          "read_at": "2026-12-06T14:19:20",
+          "same": true,
+          "state": "ok",
+          "still_closed": true,
+          "wallet": ""
+        }
+      },
+      "txs": [
+        {
+          "who": "scout",
+          "call": "confirm(\"claim_1\")",
+          "value": "0.0000",
+          "ok": true,
+          "hash": "0x23b54777787a75308148b012c689de50368ad704b1a96595fef49f6092812967",
+          "status": "ACCEPTED",
+          "execution": "FINISHED_WITH_RETURN",
+          "votes": [
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN"
+          ],
+          "seconds": 31,
+          "recipient": "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29"
+        }
+      ]
+    },
+    {
+      "name": "funder withdraws",
+      "at": "2026-12-06T14:20:16.004Z",
+      "note": "ok",
+      "txs": [
+        {
+          "who": "funder",
+          "call": "withdraw()",
+          "value": "0.0000",
+          "ok": true,
+          "hash": "0xcc413f39c9ba0d7e841dbf9a0f42386009d53c67ae1da3b37b616f77065ee081",
+          "status": "ACCEPTED",
+          "execution": "FINISHED_WITH_RETURN",
+          "votes": [
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN",
+            "RETURN"
+          ],
+          "seconds": 25,
+          "recipient": "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29"
+        }
+      ]
+    },
+    {
+      "name": "refused: the reviewer withdraws after losing the dispute",
+      "at": "2026-12-06T14:20:50.000Z",
+      "note": "refused: nothing to withdraw",
+      "txs": [
+        {
+          "who": "reviewer",
+          "call": "withdraw()",
+          "value": "0.0000",
+          "ok": false,
+          "hash": "0x4c30e001a101031159edb7e0e57c8035fdb6a2b8907e5444f0def448085ff65e",
+          "status": "ACCEPTED",
+          "execution": "FINISHED_WITH_ERROR",
+          "votes": [
+            "ERROR",
+            "ERROR",
+            "ERROR",
+            "ERROR",
+            "ERROR"
+          ],
+          "seconds": 32,
+          "recipient": "0x1708570edd72debfE8cD45e2361eFE1F6eb0eb29"
+        }
+      ]
+    },
+    {
+      "name": "reconcile at the end",
+      "at": "2026-12-06T14:51:06.249Z",
+      "note": {
+        "label": "end of run, after the withdrawals",
+        "pots": "1000000000000000000",
+        "reserved": "100000000000000000",
+        "held": "550000000000000000",
+        "owed": "0",
+        "expected_balance": "1650000000000000000",
+        "withdrawn": "100000000000000000",
+        "balance": "1650000000000000000",
+        "ok": true
+      },
+      "txs": []
     }
   ],
   "reconciliations": [
@@ -392,6 +497,28 @@
       "withdrawn": "0",
       "balance": "1650000000000000000",
       "ok": true
+    },
+    {
+      "label": "withdraw accepted, its transfer not yet sent (Bradbury sends it when the withdraw finalizes)",
+      "pots": "1000000000000000000",
+      "reserved": "100000000000000000",
+      "held": "550000000000000000",
+      "owed": "0",
+      "expected_balance": "1650000000000000000",
+      "withdrawn": "100000000000000000",
+      "balance": "1750000000000000000",
+      "ok": false
+    },
+    {
+      "label": "end of run, after the withdrawals",
+      "pots": "1000000000000000000",
+      "reserved": "100000000000000000",
+      "held": "550000000000000000",
+      "owed": "0",
+      "expected_balance": "1650000000000000000",
+      "withdrawn": "100000000000000000",
+      "balance": "1650000000000000000",
+      "ok": true
     }
   ],
   "bounties": {
@@ -425,7 +552,7 @@
       "claim_id": "claim_1",
       "deadline": "2027-02-28",
       "fdroid_id": "app.alextran.immich",
-      "history_json": "[{\"amount\": \"500000000000000000\", \"at\": \"2026-12-05T00:23:19\", \"event\": \"opened\", \"link\": \"seller_url+fdroid\", \"retro\": true}, {\"at\": \"2026-12-05T00:24:59\", \"claim\": \"claim_1\", \"code\": \"shipped\", \"event\": \"claimed\", \"verdict\": \"SHIPPED\"}, {\"at\": \"2026-12-05T00:27:30\", \"claim\": \"claim_1\", \"event\": \"dispute_dismissed\"}]",
+      "history_json": "[{\"amount\": \"500000000000000000\", \"at\": \"2026-12-05T00:23:19\", \"event\": \"opened\", \"link\": \"seller_url+fdroid\", \"retro\": true}, {\"at\": \"2026-12-05T00:24:59\", \"claim\": \"claim_1\", \"code\": \"shipped\", \"event\": \"claimed\", \"verdict\": \"SHIPPED\"}, {\"at\": \"2026-12-05T00:27:30\", \"claim\": \"claim_1\", \"event\": \"dispute_dismissed\"}, {\"at\": \"2026-12-06T14:19:20\", \"claim\": \"claim_1\", \"event\": \"confirmed\", \"state\": \"awaiting_wallet\"}]",
       "id": "bounty_1",
       "issue": 32040,
       "opened_at": "2026-12-05T00:23:19",
@@ -434,10 +561,10 @@
       "pot": 0,
       "prefix": "",
       "repo": "immich-app/immich",
-      "reserved": "550000000000000000",
+      "reserved": 0,
       "retro": true,
       "returned_total": 0,
-      "state": "held",
+      "state": "paid",
       "survival_days": 1,
       "title": "[mobile] Year-only date range is formatted like a number"
     },
@@ -463,6 +590,29 @@
       "state": "open",
       "survival_days": 1,
       "title": "[android] Place page view is incorrectly clipped"
+    },
+    "bounty_3": {
+      "app": "Immich",
+      "apple_id": "1613945652",
+      "backers_json": "[[\"0x4f80b5c475fced34fc9a07ffccf39e1adc1406bf\", \"100000000000000000\"]]",
+      "claim_id": "claim_3",
+      "deadline": "2027-02-03",
+      "fdroid_id": "app.alextran.immich",
+      "history_json": "[{\"amount\": \"100000000000000000\", \"at\": \"2026-12-05T07:31:26\", \"event\": \"opened\", \"link\": \"seller_url+fdroid\", \"retro\": true}, {\"at\": \"2026-12-05T07:35:25\", \"claim\": \"claim_3\", \"code\": \"shipped\", \"event\": \"claimed\", \"verdict\": \"SHIPPED\"}]",
+      "id": "bounty_3",
+      "issue": 32337,
+      "opened_at": "2026-12-05T07:31:26",
+      "opener": "0x4f80b5c475fced34fc9a07ffccf39e1adc1406bf",
+      "paid_total": 0,
+      "pot": 0,
+      "prefix": "",
+      "repo": "immich-app/immich",
+      "reserved": "100000000000000000",
+      "retro": true,
+      "returned_total": 0,
+      "state": "held",
+      "survival_days": 7,
+      "title": "OCR caching bug in mobile app"
     }
   },
   "claims": {
@@ -498,13 +648,13 @@
       "bounty_id": "bounty_1",
       "claimer": "0x1cff3f6f0e1aea4665d1e133372171637e6f0fc2",
       "code": "shipped",
-      "confirm_json": "",
+      "confirm_json": "{\"app_version\": \"v3.4.2\", \"fdroid_version\": \"3.4.2\", \"in_store\": true, \"on_fdroid\": true, \"read_at\": \"2026-12-06T14:19:20\", \"same\": true, \"state\": \"ok\", \"still_closed\": true, \"wallet\": \"\"}",
       "dispute_json": "{\"code\": \"shipped\", \"facts\": {\"android\": {\"code\": 3040299, \"commit\": \"b6b4b80df113656bfa4872cab31c7319e89438a9\", \"version\": \"3.4.2\"}, \"app\": {\"released\": \"2026-11-19T05:29:28\", \"version\": \"v3.4.2\"}, \"change\": {\"author\": \"devyourown\", \"kind\": \"pr\", \"merged_at\": \"2026-10-08T10:33:38\", \"number\": 32159, \"sha\": \"02481deb145416ed1600bf2928c3562577a39600\", \"title\": \"fix(mobile): format year filter chip without thousands separator\"}, \"closed_at\": \"2026-10-08T10:33:40\", \"issue_state\": \"closed\", \"reason\": \"completed\", \"release\": {\"published\": \"2026-11-18T20:14:51\", \"tag\": \"v3.4.2\", \"version\": \"3.4.2\"}, \"title\": \"[mobile] Year-only date range is formatted like a number\"}, \"judged\": {\"delivers\": \"FULL\", \"reason\": \"The change prevents thousands separator formatting on the year filter chip, exactly addressing the reported bug.\"}, \"read_at\": \"2026-12-05T00:27:30\", \"state\": \"ok\", \"verdict\": \"SHIPPED\"}",
       "disputed_by": "0x463dc91ce7ffddade35866d89e0a4eba410f62d6",
       "held_until": "2026-12-06T00:24:59",
       "id": "claim_1",
       "reading_json": "{\"code\": \"shipped\", \"facts\": {\"android\": {\"code\": 3040299, \"commit\": \"b6b4b80df113656bfa4872cab31c7319e89438a9\", \"version\": \"3.4.2\"}, \"app\": {\"released\": \"2026-11-19T05:29:28\", \"version\": \"v3.4.2\"}, \"change\": {\"author\": \"devyourown\", \"kind\": \"pr\", \"merged_at\": \"2026-10-08T10:33:38\", \"number\": 32159, \"sha\": \"02481deb145416ed1600bf2928c3562577a39600\", \"title\": \"fix(mobile): format year filter chip without thousands separator\"}, \"closed_at\": \"2026-10-08T10:33:40\", \"issue_state\": \"closed\", \"reason\": \"completed\", \"release\": {\"published\": \"2026-11-18T20:14:51\", \"tag\": \"v3.4.2\", \"version\": \"3.4.2\"}, \"title\": \"[mobile] Year-only date range is formatted like a number\"}, \"judged\": {\"delivers\": \"FULL\", \"reason\": \"The change directly fixes the mobile year-only date range chip by preventing thousands separators in the year formatting and adds a test verifying the correct output.\"}, \"packet_sha256\": \"517bbf1dc7b80ccf37bf3dc412db5929b0b10d9be4d1d639b65b98ef3a78af1f\", \"read_at\": \"2026-12-05T00:24:59\", \"state\": \"ok\", \"verdict\": \"SHIPPED\"}",
-      "state": "held",
+      "state": "awaiting_wallet",
       "submitted_at": "2026-12-05T00:24:59",
       "verdict": "SHIPPED",
       "version": "3.4.2",
@@ -531,14 +681,36 @@
       "verdict": "UNCLEAR",
       "version": "",
       "why": "UNCLEAR: F-Droid built the change but does not offer it yet. PR #14481 by strider-dunadan ([android] Fix place page hidden over the map in fullscreen mode), merged 2026-12-01 22:25:07 UTC. F-Droid: 2026.11.11-39-FDroid (26111139) built from 5c0c5ec0a706."
+    },
+    "claim_3": {
+      "amount": "100000000000000000",
+      "android_code": 3040299,
+      "android_version": "3.4.2",
+      "author": "F-Ethan",
+      "author_wallet": "",
+      "bonus": 0,
+      "bounty_id": "bounty_3",
+      "claimer": "0x4f80b5c475fced34fc9a07ffccf39e1adc1406bf",
+      "code": "shipped",
+      "confirm_json": "",
+      "dispute_json": "",
+      "disputed_by": "",
+      "held_until": "2026-12-12T07:35:25",
+      "id": "claim_3",
+      "reading_json": "{\"code\": \"shipped\", \"facts\": {\"android\": {\"code\": 3040299, \"commit\": \"b6b4b80df113656bfa4872cab31c7319e89438a9\", \"version\": \"3.4.2\"}, \"app\": {\"released\": \"2026-11-19T05:29:28\", \"version\": \"v3.4.2\"}, \"change\": {\"author\": \"F-Ethan\", \"kind\": \"pr\", \"merged_at\": \"2026-10-29T09:31:55\", \"number\": 32611, \"sha\": \"56ed326acda2220fc7e3b21b17b3c8d24daf99cc\", \"title\": \"fix(mobile): ocr delete by asset\"}, \"closed_at\": \"2026-10-29T09:31:57\", \"issue_state\": \"closed\", \"reason\": \"completed\", \"release\": {\"published\": \"2026-11-18T20:14:51\", \"tag\": \"v3.4.2\", \"version\": \"3.4.2\"}, \"title\": \"OCR caching bug in mobile app\"}, \"judged\": {\"delivers\": \"FULL\", \"reason\": \"The change fixes the mobile sync deletion logic so cached OCR rows are removed by asset ID before updated OCR is applied, directly addressing the overlapping stale OCR text bug.\"}, \"packet_sha256\": \"87bec7f884a8cea8c1baa064c35f7bd0e4a040c7deb892950ac600049038c4aa\", \"read_at\": \"2026-12-05T07:35:25\", \"state\": \"ok\", \"verdict\": \"SHIPPED\"}",
+      "state": "held",
+      "submitted_at": "2026-12-05T07:35:25",
+      "verdict": "SHIPPED",
+      "version": "3.4.2",
+      "why": "SHIPPED: Closed by a change that delivers it, in every store named. PR #32611 by F-Ethan (fix(mobile): ocr delete by asset), merged 2026-10-29 09:31:55 UTC. In release v3.4.2. App Store: v3.4.2 since 2026-11-19. F-Droid: 3.4.2 (3040299) built from b6b4b80df113. Model: FULL, The change fixes the mobile sync deletion logic so cached OCR rows are removed by asset ID before updated OCR is applied, directly addressing the overlapping stale OCR text bug."
     }
   },
   "totals": {
     "pots": "1000000000000000000",
-    "reserved": "550000000000000000",
-    "held": "0",
-    "owed": "100000000000000000",
+    "reserved": "100000000000000000",
+    "held": "550000000000000000",
+    "owed": "0",
     "expected_balance": "1650000000000000000",
-    "withdrawn": "0"
+    "withdrawn": "100000000000000000"
   }
 }

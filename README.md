@@ -92,12 +92,15 @@ published on both the App Store and F-Droid. Every transaction, ruling and recon
 | Claim | Issue (real) | Ruling |
 |---|---|---|
 | `claim_0` | Immich #31690, long images squished on Android (F-Droid only): PR #32213, in F-Droid 3.4.2 (built from b6b4b80) | **INELIGIBLE** `partial`: the model found the PR caps long images as a workaround that may still fail on devices with lower GPU limits, so it does not fully deliver the issue |
-| `claim_1` | Immich #32040, a year shown like a number (App Store **and** F-Droid): PR #32159, in release v3.4.2, App Store v3.4.2 and F-Droid 3.4.2 | **SHIPPED** in both stores; disputed, **dismissed** (the stake joined the payment); confirmable from the survival day |
+| `claim_1` | Immich #32040, a year shown like a number (App Store **and** F-Droid): PR #32159, in release v3.4.2, App Store v3.4.2 and F-Droid 3.4.2 | **SHIPPED** in both stores; disputed, **dismissed** (the stake joined the payment); **confirmed** after the survival day (validators read again: issue still closed, App Store v3.4.2 and F-Droid 3.4.2 still have the fix), 0.55 GEN held for the author's wallet |
 | `claim_2` | Organic Maps #12661, place page hidden in fullscreen (F-Droid only): PR #14481, merged 2026-12-01, built in F-Droid's metadata but not in the version F-Droid offers (2026.11.11, built from 5c0c5ec) | **UNCLEAR** `fdroid_not_published`: waits, nothing reserved |
 
 - **Refused, taking nothing:** a bounty on Immich's repository with Organic Maps' F-Droid package; confirming before
-  the survival day is over.
-- `totals()` matched the contract's on-chain balance at every step.
+  the survival day is over; a withdrawal by the reviewer who lost the dispute (its stake had joined the payment, so it
+  was owed nothing).
+- The funder withdrew its refund. `totals()` matched the contract's on-chain balance at every step. On Bradbury a
+  withdrawal's GEN leaves when the transaction **finalizes** (about 30 minutes after acceptance), so the final check
+  was made after that; one check made in between shows the 0.1 GEN still on its way, and is kept in the record.
 - **A MetaMask test from the live app on Bradbury** (`docs/bradbury/ui-test.json`): the tester deposited 0.1 GEN, opened
   a two-store bounty on Immich #32337 (OCR text cached twice in the mobile app; `bounty_3`) and claimed it: **SHIPPED**,
   PR #32611 in release v3.4.2, App Store v3.4.2 and F-Droid 3.4.2, the model found it delivers the issue. Three
@@ -108,13 +111,13 @@ published on both the App Store and F-Droid. Every transaction, ruling and recon
 | Claim | Issue (real) | Ruling |
 |---|---|---|
 | `claim_0` | Immich #31690 (F-Droid only): PR #32213 | **INELIGIBLE** `partial`, as on Bradbury |
-| `claim_1` | Immich #32040 (App Store **and** F-Droid, two backers, 1 GEN): PR #32159 | **SHIPPED** in both stores; disputed with 0.1 GEN, **dismissed** (the stake joined the payment) |
+| `claim_1` | Immich #32040 (App Store **and** F-Droid, two backers, 1 GEN): PR #32159 | **SHIPPED** in both stores; disputed with 0.1 GEN, **dismissed** (the stake joined the payment); **confirmed** after the survival day, 1.1 GEN held for the author's wallet |
 | `claim_2` | Organic Maps #12661 (F-Droid only): PR #14481 | **UNCLEAR** `fdroid_not_published` |
 | `claim_3` | Immich #25236 (F-Droid only): PR #33768, merged 2026-11-30, after the build F-Droid offers (3.4.2) | **UNCLEAR** `not_on_fdroid`: no F-Droid build contains the change yet |
 
 - **Refused, taking nothing:** the same package mismatch and
   confirming before the survival day.
-- `totals()` matched the contract's on-chain balance at every step.
+- The funder withdrew 1 GEN. `totals()` matched the contract's on-chain balance at every step.
 
 
 ## Why GenLayer

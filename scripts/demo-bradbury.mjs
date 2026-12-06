@@ -66,7 +66,7 @@ async function step(name, fn) {
 }
 
 async function reconcile(label) {
-  // A withdraw's transfer leaves the contract about a minute after the withdraw finalizes.
+  // A withdraw's transfer leaves the contract only when the withdraw finalizes (about 30 minutes after acceptance on Bradbury).
   for (let i = 0; i < 12; i++) {
     const t = JSON.parse(await read(CONTRACT, "totals"));
     const onChain = await balance(C.funder, CONTRACT);
@@ -153,7 +153,9 @@ if (process.env.CONFIRM) {
     });
   }
   await step("funder withdraws", () => send("funder", "withdraw", []).then(() => "ok"));
-  await step("reviewer withdraws", () => send("reviewer", "withdraw", []).then(() => "ok"));
+  // The reviewer lost the dispute, so its stake went to the claim and it is owed nothing.
+  await step("refused: the reviewer withdraws after losing the dispute", () =>
+    send("reviewer", "withdraw", [], { expect: "refused", tries: 1 }).then(() => "refused: nothing to withdraw"));
   await step("reconcile at the end", () => reconcile("end of run, after the withdrawals"));
 }
 

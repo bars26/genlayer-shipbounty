@@ -378,6 +378,67 @@
         "ok": true
       },
       "txs": []
+    },
+    {
+      "name": "confirm: Immich #32040 (PR #32159; App Store v3.4.2 + F-Droid 3.4.2)",
+      "at": "2026-12-06T14:20:33.076Z",
+      "note": {
+        "claim": "claim_1",
+        "state": "awaiting_wallet",
+        "confirm": {
+          "app_version": "v3.4.2",
+          "fdroid_version": "3.4.2",
+          "in_store": true,
+          "on_fdroid": true,
+          "read_at": "2026-12-06T14:19:25",
+          "same": true,
+          "state": "ok",
+          "still_closed": true,
+          "wallet": ""
+        }
+      },
+      "txs": [
+        {
+          "who": "scout",
+          "call": "confirm(\"claim_1\")",
+          "value": "0",
+          "hash": "0x5072c316b290e85fe36b6511610978f0340cc4ec001e24776f9cd2fb4cf5253a",
+          "status": "ACCEPTED",
+          "exec": "SUCCESS",
+          "returned": "awaiting_wallet"
+        }
+      ]
+    },
+    {
+      "name": "funder withdraws",
+      "at": "2026-12-06T14:20:41.091Z",
+      "note": "ok",
+      "txs": [
+        {
+          "who": "funder",
+          "call": "withdraw()",
+          "value": "0",
+          "hash": "0xfcc5281eea833fc7eb853e2ff3187680fbd757f726131d0540f9367e507d18df",
+          "status": "ACCEPTED",
+          "exec": "SUCCESS",
+          "returned": "1000000000000000000"
+        }
+      ]
+    },
+    {
+      "name": "reconcile at the end",
+      "at": "2026-12-06T14:21:34.033Z",
+      "note": {
+        "label": "end of run",
+        "pots": "1500000000000000000",
+        "reserved": "0",
+        "held": "1100000000000000000",
+        "owed": "0",
+        "expected": "2600000000000000000",
+        "balance": "2600000000000000000",
+        "ok": true
+      },
+      "txs": []
     }
   ],
   "bounties": {
@@ -411,7 +472,7 @@
       "claim_id": "claim_1",
       "deadline": "2027-02-28",
       "fdroid_id": "app.alextran.immich",
-      "history_json": "[{\"amount\": \"500000000000000000\", \"at\": \"2026-12-05T00:15:39\", \"event\": \"opened\", \"link\": \"seller_url+fdroid\", \"retro\": true}, {\"amount\": \"500000000000000000\", \"at\": \"2026-12-05T00:19:40\", \"event\": \"backed\"}, {\"at\": \"2026-12-05T01:23:35\", \"claim\": \"claim_1\", \"code\": \"shipped\", \"event\": \"claimed\", \"verdict\": \"SHIPPED\"}, {\"at\": \"2026-12-05T04:00:25\", \"claim\": \"claim_1\", \"event\": \"dispute_dismissed\"}]",
+      "history_json": "[{\"amount\": \"500000000000000000\", \"at\": \"2026-12-05T00:15:39\", \"event\": \"opened\", \"link\": \"seller_url+fdroid\", \"retro\": true}, {\"amount\": \"500000000000000000\", \"at\": \"2026-12-05T00:19:40\", \"event\": \"backed\"}, {\"at\": \"2026-12-05T01:23:35\", \"claim\": \"claim_1\", \"code\": \"shipped\", \"event\": \"claimed\", \"verdict\": \"SHIPPED\"}, {\"at\": \"2026-12-05T04:00:25\", \"claim\": \"claim_1\", \"event\": \"dispute_dismissed\"}, {\"at\": \"2026-12-06T14:19:25\", \"claim\": \"claim_1\", \"event\": \"confirmed\", \"state\": \"awaiting_wallet\"}]",
       "id": "bounty_1",
       "issue": 32040,
       "opened_at": "2026-12-05T00:15:39",
@@ -420,10 +481,10 @@
       "pot": 0,
       "prefix": "",
       "repo": "immich-app/immich",
-      "reserved": "1100000000000000000",
+      "reserved": 0,
       "retro": true,
       "returned_total": 0,
-      "state": "held",
+      "state": "paid",
       "survival_days": 1,
       "title": "[mobile] Year-only date range is formatted like a number"
     },
@@ -507,13 +568,13 @@
       "bounty_id": "bounty_1",
       "claimer": "0x5c30cb80106cf3611cce210e83655b560af762e1",
       "code": "shipped",
-      "confirm_json": "",
+      "confirm_json": "{\"app_version\": \"v3.4.2\", \"fdroid_version\": \"3.4.2\", \"in_store\": true, \"on_fdroid\": true, \"read_at\": \"2026-12-06T14:19:25\", \"same\": true, \"state\": \"ok\", \"still_closed\": true, \"wallet\": \"\"}",
       "dispute_json": "{\"code\": \"shipped\", \"facts\": {\"android\": {\"code\": 3040299, \"commit\": \"b6b4b80df113656bfa4872cab31c7319e89438a9\", \"version\": \"3.4.2\"}, \"app\": {\"released\": \"2026-11-19T05:29:28\", \"version\": \"v3.4.2\"}, \"change\": {\"author\": \"devyourown\", \"kind\": \"pr\", \"merged_at\": \"2026-10-08T10:33:38\", \"number\": 32159, \"sha\": \"02481deb145416ed1600bf2928c3562577a39600\", \"title\": \"fix(mobile): format year filter chip without thousands separator\"}, \"closed_at\": \"2026-10-08T10:33:40\", \"issue_state\": \"closed\", \"reason\": \"completed\", \"release\": {\"published\": \"2026-11-18T20:14:51\", \"tag\": \"v3.4.2\", \"version\": \"3.4.2\"}, \"title\": \"[mobile] Year-only date range is formatted like a number\"}, \"judged\": {\"delivers\": \"FULL\", \"reason\": \"The change removes the thousands separator from the year filter chip in the mobile app, directly addressing the bug reported in the issue.\"}, \"read_at\": \"2026-12-05T04:00:25\", \"state\": \"ok\", \"verdict\": \"SHIPPED\"}",
       "disputed_by": "0x8b46bc5df92cf9c40acde6eff10e3849c5501f31",
       "held_until": "2026-12-06T01:23:35",
       "id": "claim_1",
       "reading_json": "{\"code\": \"shipped\", \"facts\": {\"android\": {\"code\": 3040299, \"commit\": \"b6b4b80df113656bfa4872cab31c7319e89438a9\", \"version\": \"3.4.2\"}, \"app\": {\"released\": \"2026-11-19T05:29:28\", \"version\": \"v3.4.2\"}, \"change\": {\"author\": \"devyourown\", \"kind\": \"pr\", \"merged_at\": \"2026-10-08T10:33:38\", \"number\": 32159, \"sha\": \"02481deb145416ed1600bf2928c3562577a39600\", \"title\": \"fix(mobile): format year filter chip without thousands separator\"}, \"closed_at\": \"2026-10-08T10:33:40\", \"issue_state\": \"closed\", \"reason\": \"completed\", \"release\": {\"published\": \"2026-11-18T20:14:51\", \"tag\": \"v3.4.2\", \"version\": \"3.4.2\"}, \"title\": \"[mobile] Year-only date range is formatted like a number\"}, \"judged\": {\"delivers\": \"FULL\", \"reason\": \"The change overrides the year message parameter to remain a string, preventing MessageFormat from adding a thousands separator and producing the correctly localized year-only filter chip.\"}, \"packet_sha256\": \"015e29991accc0d16e8263e561c73693730f439b39705ba750dfcae64a93a797\", \"read_at\": \"2026-12-05T01:23:35\", \"state\": \"ok\", \"verdict\": \"SHIPPED\"}",
-      "state": "held",
+      "state": "awaiting_wallet",
       "submitted_at": "2026-12-05T01:23:35",
       "verdict": "SHIPPED",
       "version": "3.4.2",
@@ -566,10 +627,10 @@
   },
   "totals": {
     "pots": "1500000000000000000",
-    "reserved": "1100000000000000000",
-    "held": "0",
-    "owed": "1000000000000000000",
-    "expected_balance": "3600000000000000000",
-    "withdrawn": "0"
+    "reserved": "0",
+    "held": "1100000000000000000",
+    "owed": "0",
+    "expected_balance": "2600000000000000000",
+    "withdrawn": "1000000000000000000"
   }
 }
