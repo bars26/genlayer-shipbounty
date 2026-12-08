@@ -46,7 +46,7 @@ commit it built the APK from. ShipBounty turns that into a contract:
    anyone can send it once the wallet appears; after 90 days it goes back to the backers. A bounty nobody claims by
    its deadline is refunded to every backer, pro rata. GEN leaves the contract only through `withdraw()`, to the caller.
 
-**Live app:** [shipbounty-bars26.vercel.app](https://shipbounty-bars26.vercel.app). Paste any GitHub issue (or pick an
+**Try it in 5 minutes:** [docs/TRY-IT.md](docs/TRY-IT.md). **Live app:** [shipbounty-bars26.vercel.app](https://shipbounty-bars26.vercel.app). Paste any GitHub issue (or pick an
 example) to see, without a wallet, the change that closed it, the release that has it, the App Store version and
 whether the author has a wallet; then open (for the App Store, F-Droid or both), back or claim a bounty with MetaMask
 on GenLayer Studio and **Test GEN** from the header.
